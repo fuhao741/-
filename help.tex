@@ -1,0 +1,276 @@
+\begin{documen}
+
+\chapter{总结}
+    
+\chapter{latex模板使用要点}    
+
+\section{字号调节}
+字号命令: \verb|\zihao|
+
+\begin{tabular}{ll}
+\verb|\zihao{0}| &\zihao{0}  初号字 English \\
+\verb|\zihao{-0}|&\zihao{-0} 小初号 English \\
+\verb|\zihao{1} |&\zihao{1}  一号字 English \\
+\verb|\zihao{-1}|&\zihao{-1} 小一号 English \\
+\verb|\zihao{2} |&\zihao{2}  二号字 English \\
+\verb|\zihao{-2}|&\zihao{-2} 小二号 English \\
+\verb|\zihao{3} |&\zihao{3}  三号字 English \\
+\verb|\zihao{-3}|&\zihao{-3} 小三号 English  \\
+\verb|\zihao{4} |&\zihao{4}  四号字 English  \\
+\verb|\zihao{-4}|&\zihao{-4} 小四号 English \\
+\verb|\zihao{5} |&\zihao{5}  五号字 English \\
+\verb|\zihao{-5}|&\zihao{-5} 小五号 English \\
+\verb|\zihao{6} |&\zihao{6}  六号字 English \\
+\verb|\zihao{-6}|&\zihao{-6} 小六号 English \\
+\verb|\zihao{7} |&\zihao{7}  七号字 English \\
+\verb|\zihao{8} |&\zihao{8}  八号字 English \\
+\end{tabular}
+
+
+\section{列表演示}
+
+第一种：数字.
+
+\begin{enumerate}[itemindent=2em]
+	\item 列表项1。
+	\item 列表项2。
+	\item 列表项3。 
+\end{enumerate}
+
+第二种：(数字)
+
+\begin{enumerate}[itemindent=2em,label=(\arabic*)]	
+	\item 列表项1。
+	\item 列表项2。
+	\item 列表项3。 
+\end{enumerate}
+
+第三种：(罗马顺序)
+
+\begin{enumerate}[itemindent=2em,label=(\roman*)]	
+	\item 列表项1。
+	\item 列表项2。
+	\item 列表项3。 
+\end{enumerate}
+
+第三种：(英文字母顺序)
+
+\begin{enumerate}[itemindent=2em,label=(\alph*)]	
+	\item 列表项1。
+	\item 列表项2。
+	\item 列表项3。
+\end{enumerate}
+
+\section{已加入的常用宏包}
+
+\begin{description}
+%  \item[amsmath,amssymb]
+  \item[cite]  参考文献引用, 得到形如 [3-7] 的样式.
+  \item[color,xcolor]  支持彩色.
+  \item[enumerate]  方便自由选择 enumerate 环境的编号方式. 比如
+
+  \verb|\begin{enumerate}[(a)]| 得到形如 (a), (b), (c) 的编号.
+
+  \verb|\begin{enumerate}[i)]| 得到形如 i), ii), iii) 的编号.
+
+\end{description}
+
+另外要说明的是,  itemize, enumerate, description 这三种 list 环境, 已经调节了其间距和缩进\cite{余凯2013深度学习的昨天、今天和明天,Ngiam2011Multimodal},
+以符合中文书写的习惯\cite{方军雄2007所有制}.
+
+\section{中英文间距问题}
+
+自动加入间距. 不再需要在公式、英文前后加字符``\verb|~|''或空格.
+
+\section{引用的问题}
+
+
+\subsection{参考文献的引用}
+
+参考文献的引用, 用命令~\verb|\cite{ }|. 大括号内要填入的字串, 是自命名的文献条目名.
+
+比如, 通常我们会说:
+
+ {
+ 关于此问题, 请参见文献 \cite{r2,r10,r11,r22}. 作者某某还提到了某某概念\cite{r1}.}
+
+ {
+关于此问题, 请参见文献~\verb|\cite{r6}|.
+}
+
+
+另外, 要得到形如~\cite{r8,r1,r3,r4,r5} 的参考文献连续引用, 需要用到 cite 宏包(模板已经加入),
+在正文中使用~\verb|\cite{r8,r1,r3,r4,r5}| 的引用形式即可.
+
+引用效果\cite{r1,r3,r4,r5}。
+
+引用效果\cite{r6,r7}。
+
+引用效果\cite{r9}。
+
+
+\subsection{公式及其引用}
+
+\begin{equation}
+\dfrac{\partial c_i}{\partial t}=-\nabla \cdot J_i \upsilon_i r
+\end{equation}
+
+单独的公式示例：
+\begin{equation}
+   \sum_{i=1}^n a_i  =0 
+\end{equation}
+\begin{equation}
+	f(x_1,x_2,\ldots,x_n) = x_1^2 + x_2^2 + \cdots + x_n^2 
+\end{equation}
+
+
+\begin{equation}
+	\sum^{j-1}_{k=0}{\widehat{\gamma}_{kj} z_k} 
+\end{equation}
+
+
+
+
+
+
+\section{图形与表格}
+
+支持 eps, pdf, png,jpg 这几种常见图形格式.
+
+再次澄清一个误会: \LaTeX{} 支持的图形格式绝非 eps 这一种. 无需特意把图片转化为 eps 格式.
+
+用形如 \verb|\includegraphics[width=0.7\textwidth]{Daisy.jpg}| 的命令可以纳入图片.注意textwidth为页面宽度，可以通过调整缩放比例（0.7）改变图片大小。
+
+如图 \ref{fig:1} 是一个纳入~jpg 图片的例子\cite{10.1145/3289402.3289538,10.5555/2936924.2936926}.
+
+
+左右图片的并排的例子，如图 \ref{fig:3} 、图\ref{fig:4}所示。
+
+\begin{figure}[ht]   
+	\begin{minipage}[t]{0.5\linewidth} % 如果一行放2个图，用0.5，如果3个图，用0.33  
+		\centering   
+		\includegraphics[width=2.5in]{fig04.png}
+		\caption{TLC549八位AD转换芯片}   
+		\label{fig:3}    		
+	\end{minipage}%   
+	\begin{minipage}[t]{0.5\linewidth}   
+		\centering   
+		\includegraphics[width=2.5in]{fig05.png} 
+		\caption{TLC549AD转换电路原理图}   
+		\label{fig:4}   		
+	\end{minipage}
+	
+ \end{figure} 
+
+表格问题, 建议使用``三线表'',	TLC549的管脚功能定义如表~\ref{TCL549芯片管脚定义表}~所示。
+
+
+	\begin{table}[!ht]
+		\centering
+		\zihao{5}
+	    \setcaptionmargin{5em} %调整该参数使标题与表格左对齐
+		\caption{\bfseries{TCL549芯片管脚定义}} %调整parbox参数使标题左对齐
+		\label{TCL549芯片管脚定义表}
+		\begin{tabular}{c l } % l：左对齐,c:居中对齐,r:右对齐
+			\hline
+			管脚名称 & 描述   \\
+			\hline
+			REF+ & 正基准电压输入,2.5V$\le$REF+$\le$Vcc+0.1。\\
+			REF－ & 负基准电压输入端，-0.1V$\le$REF-$\le$2.5V。\\
+			VCC & 系统电源3V$\le$Vcc$\le$6V。\\
+			GND & 接地端。\\
+			/CS &芯片选择输入端。\\
+			DATA OUT & 转换结果数据串行输出端，高位在前，低位在后。\\
+			ANALOG IN &模拟信号输入端，0$\le$ANALOGIN$\le$Vcc。\\
+			I/O CLOCK &输入/输出时钟输入端，同于同步芯片的输入输出操作。\\
+			\hline				
+		\end{tabular}
+	\end{table}
+	
+
+\section{关于论文中的算法和代码}
+
+\subsection{代码}
+\textbf{正文部分不宜放入大篇幅代码}，确需通过代码阐明内容的，建议每段代码不超过1页，大段代码可以放在附录中。
+
+代码采用“lstlisting”实现。注意代码的排版规范和缩进，由于“lstlisting”环境不能对代码自动排版，需要将排好版的代码填入“lstlisting”中，可以采用VSCODE的代码格式化插件实现代码的排版。
+
+C语言代码的示例如下：
+
+%\hspace{-2em}{
+%\begin{minipage}[l]{\linewidth}
+
+\begin{lstlisting}[language={[ANSI]C}]
+for (j = 0; j < 4; j++) {
+	dispBuf[3 - j] = uiAdValue % 10;
+	uiAdValue /= 10;
+}
+
+\end{lstlisting}
+
+%\end{minipage}
+%}
+
+python语言代码的示例如下：
+
+%\begin{minipage}{\linewidth}
+\begin{lstlisting}[language={python},extendedchars=false,tabsize=4, breaklines]
+#求解梯度
+def gradient(theta, X, y):
+    m = y.size
+    h = sigmoid(X.dot(theta.reshape(-1,1)))
+    grad =(1.0/m)*X.T.dot(h-y)
+    return(grad.flatten())
+initial_theta = np.zeros(X.shape[1])
+cost = costFunction(initial_theta, X, y)
+grad = gradient(initial_theta, X, y)
+res = minimize(costFunction, initial_theta, args=(X,y), jac=gradient, options={'maxiter':400})
+
+def predict(theta, X, threshold=0.5):
+    p = sigmoid(X.dot(theta.T)) >= threshold
+    return(p.astype('int'))
+    
+sigmoid(np.array([1, 45, 85]).dot(res.x.T))    
+\end{lstlisting}
+%\end{minipage}
+
+\section{参考文献的使用方法}
+ 生成参考文献, 建议使用~BibTeX. 
+      { 使用 BibTeX{} 做参考文献时,
+      借助 EndNote 或者 NoteExpress, 可以非常漂亮简单地解决 bib 文件的录入问题.
+      NoteExpress 在校图书馆网站有正版软件提供下载。
+      当然 EndNote 本身就是 Thomson Corporation 推出的(和 SCI 搜索引擎是同一家公司),
+      和多个重要文献搜索引擎有良好的功能配合。
+
+      百度学术和Google 学术搜索也提供了文献的 bib 格式。
+      录入参考文献时, 可以用其搜索并导出题录, 还可以核查或减少录入的错误, 并减少录入的工作量。}
+%%%=== 参考文献 ========%%%
+\cleardoublepage\phantomsection
+\newpage
+\addcontentsline{toc}{chapter}{参考文献}
+\begin{center}
+	\vspace*{-20pt}
+	\songti\zihao{-3}\bfseries{参考文献}
+	\vspace*{18pt}
+\end{center}
+
+\printbibliography[heading=none,title={参考文献}]
+
+
+
+%%%-------------- 附录. 不需要可以删除.-----------
+\appendix
+\vspace*{-30pt}
+\newpage
+\vspace*{-30pt}
+\hspace*{11em} \chapter{XXX图}
+
+\vspace*{-20pt}
+
+\newpage
+\cleardoublepage
+\end{document}
+
+
+
+

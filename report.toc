@@ -1,0 +1,76 @@
+\contentsline {chapter}{\numberline {1\hspace {.3em}}\textbf {引言}}{1}{chapter.1}%
+\contentsline {chapter}{\numberline {2\hspace {.3em}}\textbf {背景}}{1}{chapter.2}%
+\contentsline {chapter}{\numberline {3\hspace {.3em}}\textbf {通信系统的搭建}}{2}{chapter.3}%
+\contentsline {section}{\numberline {3.1}\textbf {基本的通信系统搭建}}{2}{section.3.1}%
+\contentsline {section}{\numberline {3.2}\textbf {复杂通信系统的搭建}}{3}{section.3.2}%
+\contentsline {chapter}{\numberline {4\hspace {.3em}}\textbf {实验仿真与结果}}{5}{chapter.4}%
+\contentsline {section}{\numberline {4.1}\textbf {简要通信系统搭建}}{5}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}\textbf {创建随机比特流}}{5}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}\textbf {比特序列映射为符号序列}}{5}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}\textbf {调制}}{7}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}\textbf {加噪}}{9}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}\textbf {解调}}{13}{subsection.4.1.5}%
+\contentsline {subsection}{\numberline {4.1.6}\textbf {将符号序列转换为比特序列}}{16}{subsection.4.1.6}%
+\contentsline {subsection}{\numberline {4.1.7}\textbf {误码率计算}}{19}{subsection.4.1.7}%
+\contentsline {section}{\numberline {4.2}\textbf {编码}}{22}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}\textbf {信源编码}}{22}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}\textbf {信道编码}}{22}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}\textbf {分组码}}{23}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}\textbf {基本概念}}{24}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}\textbf {涉及的数学知识}}{25}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}\textbf {基本的线性分组码}}{26}{subsection.4.3.3}%
+\contentsline {section}{\numberline {4.4}\textbf {汉明码}}{27}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}\textbf {编码方法}}{27}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}\textbf {校验方法}}{28}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}\textbf {MATLAB实操}}{28}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}\textbf {循环码}}{32}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}\textbf {基本概念}}{32}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}\textbf {性质与定理}}{33}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}\textbf {MATLAB实例}}{34}{subsection.4.5.3}%
+\contentsline {section}{\numberline {4.6}\textbf {线性（分组）码}}{37}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}\textbf {基本概念和性质}}{37}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}\textbf {MATLAB示例}}{39}{subsection.4.6.2}%
+\contentsline {section}{\numberline {4.7}\textbf {卷积码}}{44}{section.4.7}%
+\contentsline {subsection}{\numberline {4.7.1}\textbf {基本概念和描述}}{44}{subsection.4.7.1}%
+\contentsline {subsection}{\numberline {4.7.2}\textbf {表示方法}}{46}{subsection.4.7.2}%
+\contentsline {subsection}{\numberline {4.7.3}\textbf {MATLAB实例}}{49}{subsection.4.7.3}%
+\contentsline {chapter}{\numberline {5\hspace {.3em}}\textbf {解码}}{51}{chapter.5}%
+\contentsline {section}{\numberline {5.1}\textbf {最佳硬解码（Optimum hard decoding）}}{51}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}\textbf {维特比算法}}{51}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}\textbf {译码原理}}{52}{subsection.5.1.2}%
+\contentsline {section}{\numberline {5.2}\textbf {硬判决，采用最小距离译码}}{52}{section.5.2}%
+\contentsline {section}{\numberline {5.3}\textbf {软判决，采用最大似然译码}}{53}{section.5.3}%
+\contentsline {section}{\numberline {5.4}\textbf {译码示例}}{54}{section.5.4}%
+\contentsline {chapter}{\numberline {6\hspace {.3em}}\textbf {信道建模}}{55}{chapter.6}%
+\contentsline {section}{\numberline {6.1}\textbf {信道容量}}{55}{section.6.1}%
+\contentsline {section}{\numberline {6.2}\textbf {信道估计}}{57}{section.6.2}%
+\contentsline {section}{\numberline {6.3}\textbf {QPSK调制器}}{61}{section.6.3}%
+\contentsline {section}{\numberline {6.4}\textbf {瑞利信道(rayleighchan)}}{62}{section.6.4}%
+\contentsline {subsection}{\numberline {6.4.1}\textbf {三种信道模型的基本概念}}{62}{subsection.6.4.1}%
+\contentsline {subsection}{\numberline {6.4.2}\textbf {衰落}}{64}{subsection.6.4.2}%
+\contentsline {subsection}{\numberline {6.4.3}\textbf {MATLAB仿真}}{65}{subsection.6.4.3}%
+\contentsline {section}{\numberline {6.5}\textbf {莱斯信道}(ricianchan)}{68}{section.6.5}%
+\contentsline {subsection}{\numberline {6.5.1}\textbf {基本概念}}{68}{subsection.6.5.1}%
+\contentsline {subsection}{\numberline {6.5.2}\textbf {MATLAB仿真}}{68}{subsection.6.5.2}%
+\contentsline {chapter}{\numberline {7\hspace {.3em}}\textbf {调制解调}}{70}{chapter.7}%
+\contentsline {chapter}{\numberline {8\hspace {.3em}}\textbf {通信系统设计实操}}{73}{chapter.8}%
+\contentsline {section}{\numberline {8.1}\textbf {基本设计思路}}{73}{section.8.1}%
+\contentsline {section}{\numberline {8.2}\textbf {代码实现与结果分析}}{76}{section.8.2}%
+\contentsline {chapter}{\numberline {9\hspace {.3em}}\textbf {总结-实验心得}}{76}{chapter.9}%
+\contentsline {chapter}{附录 \numberline {1\hspace {.3em}}主函数}{79}{appendix.1.A}%
+\contentsline {chapter}{附录 \numberline {2\hspace {.3em}}子函数：$GENERATE_-QPSK.m$}{81}{appendix.1.B}%
+\contentsline {chapter}{附录 \numberline {3\hspace {.3em}}子函数：$add_-noise.m$:}{83}{appendix.1.C}%
+\contentsline {chapter}{附录 \numberline {4\hspace {.3em}}子函数：$ADD_-ZERO.m$}{83}{appendix.1.D}%
+\contentsline {chapter}{附录 \numberline {5\hspace {.3em}}子函数：bpcosfir.m}{84}{appendix.1.E}%
+\contentsline {chapter}{附录 \numberline {6\hspace {.3em}}子函数：centeredFFT.m}{86}{appendix.1.F}%
+\contentsline {chapter}{附录 \numberline {7\hspace {.3em}}子函数：$Demodulation_-QPSK.m$}{86}{appendix.1.G}%
+\contentsline {chapter}{附录 \numberline {8\hspace {.3em}}子函数：$draw_=fft.m$}{88}{appendix.1.H}%
+\contentsline {chapter}{附录 \numberline {9\hspace {.3em}}子函数：$draw_-filter.m$}{89}{appendix.1.I}%
+\contentsline {chapter}{附录 \numberline {10\hspace {.3em}}子函数：$ERROR_-AND_-ASSIGNMENT.m$}{89}{appendix.1.J}%
+\contentsline {chapter}{附录 \numberline {11\hspace {.3em}}子函数：$FIR_-FLAG.m$}{90}{appendix.1.K}%
+\contentsline {chapter}{附录 \numberline {12\hspace {.3em}}子函数：LOWPASS.m}{90}{appendix.1.L}%
+\contentsline {chapter}{附录 \numberline {13\hspace {.3em}}子函数：$my_-bpcosfir.m$}{91}{appendix.1.M}%
+\contentsline {chapter}{附录 \numberline {14\hspace {.3em}}子函数：$my_-fitter.m$}{93}{appendix.1.N}%
+\contentsline {chapter}{附录 \numberline {15\hspace {.3em}}子函数：$PICTURE_-EXCHANGE.m$}{94}{appendix.1.O}%
+\contentsline {chapter}{附录 \numberline {16\hspace {.3em}}子函数：$Picture_-Show.m$}{95}{appendix.1.P}%
+\contentsline {chapter}{附录 \numberline {17\hspace {.3em}}子函数：ricosfir.m}{96}{appendix.1.Q}%

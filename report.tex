@@ -1,0 +1,1965 @@
+% !Mode:: "TeX:UTF-8"
+%% 请使用 XeLaTeX 编译本文.
+%本模板在武汉大学硕士学位论文模板基础上修改，感谢原作者的工作！http://aff.whu.edu.cn/huangzh/
+\documentclass[forprint]{IMUSTBachelor}   % 选项 forprint: 交付打印时, 建议加上此选项, 以消除彩色链接文字, 避免彩色字迹打印偏淡.
+                                              % 选项 forlib: 提交给图书馆的电子版, 需要加上选项 forlib, 以消除空白页和彩色链接.
+                                              % 选项 smd: Specialist Master's Degree, 产生专业硕士学位论文封面、页眉.
+%%%=== 参考文献=== %%%
+%\bibliographystyle{abbrv}        % 参考文献样式,  plain,unsrt,alpha,abbrv 等等
+
+
+%\def\chapter#1{\centering\large\bfseries #1}
+%TeXstudio更改编译器：从PdfLaTex到XeLaTex
+%打开LaTex，在菜单栏中找到“选项”按钮，点击“设置 TeXstudio”，得到下图：在“构建”模块，修改“默认编译器”一栏，将“PdfLaTex”修改为“XeLaTex”
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{threeparttable}
+%%新添加的
+\usepackage{geometry}%页面设置
+\usepackage{graphics}%图片设置
+\usepackage{caption}%注释设置
+
+\addbibresource[location=local]{BIBbase//Test-bibtex.bib}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%-------------------------------------------------
+
+\StudentNumber{202018120230} % 填写自己的学号
+\ClassName{通信20.2} % 填写自己班级
+\title{《移动通信》实验仿真报告}
+\expName{通信系统的仿真和搭建}          % 实验名
+\author{}                            % 作者名字
+\Csupervisor{董郑}        %指导教师中文名、职称
+\Cmajor{通信工程}                  % 专业中文名
+\Cschoolname{信息科学与工程学院}          % 学院名
+\date{2022年12月20日}                    % 日期, 要注意和英文日期一致!!
+%-----------------------------------------------------------------------------
+\pdfbookmark[0]{封面}{title}         % 封面页加到 pdf 书签
+\maketitle
+%-----------------------------------------------------------------------------
+
+\frontmatter
+\pagenumbering{Roman}               % 正文之前的页码用大写罗马字母编号.
+
+\cleardoublepage
+\newpage  \pagestyle{fancy} \fancyfancy
+%------------------------------------------------------------------------------
+
+%---把目录加入到书签---%%%%%%%%%%%%%%
+\pdfbookmark[0]{目录}{toc}%%%%%%%%%%%%
+
+\tableofcontents
+
+
+%------------------------------------------------------------------------------
+\mainmatter %% 以下是正文
+%\baselineskip=22pt  % 正文行距为 22 磅
+%\renewcommand{\baselinestretch}{1.5}
+%\linespread{1.5}
+
+\let\tmpdp\cleardoublepage%
+\let\tmpp\clearpage%
+\let\cleardoublepage\relax%
+\let\clearpage\relax%
+\vspace*{-24pt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%--------main matter-------%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{\textbf{引言}}
+
+    信息是一种资源，通过广泛的传播与交流，能促进社会成员之间的合作，推动生产力的发展和社会的进步。在当今高度信息化的社会，信息和通信已成为现代社会的"命脉"，因此人们对信息传递的速度、质量等要求也越来越高。现代通信可以分为模拟通信和数字通信两类，与模拟通信相比，\textbf{数字通信}具有抗干扰能力强、噪声不积累、传输差错可控、易于集成和加密、便于用现代数字信号处理技术对数字信息进行处理、变换和储存等优点，而其缺点相比其优点来说则不重要，因此数字通信的应用必将越来越广泛。作为现代通信系统的关键技术之一的调制解调技术是人们重点研究的方向。在各种通信系统的设计研发环节中，软件仿真已成为必不可少的部分。应用Matlab的计算机仿真具有经济、安全、可靠、编程简易以及实验周期短等特点，因此基于Matlab的\textbf{数字通信系通调制解调}研究具有重要意义。
+
+\chapter{\textbf{背景}}
+   本研究根据现代数字通信发展具体实际情况，对数字信号在传输过程中的调制解调过程利用Matlab软件进行设计和仿真。加深对数字通信系统的认识，提前了解信号在传输过程中可能遇到的问题，从而及早采用适当的方法加以预防和克服，使得通信系统在实际应用中运行的更为顺利，更好的保重人们能及时的发出和收到可靠、安全、高质量的信息。同时通过发现和解决数学通信系统在仿真中遇到的棘手的问题，促进国际通信技术的发展。
+
+   近几年，通信技术飞速发展，从二十世纪九十年代初以来，全球向信息密集的工作方式和生活方式转变。从传统的电话、电报、电视、收音机到如今的移动电话、卫星通信，这些通信方式使数据和信息的传递速率得到很大的提高。
+
+   在设计数字传输系统时，调制技术作为实现高效通信的关键问题，是通信技术中研究的重点之一。随着科技的发展，现代调制技术在模拟电话网络、卫星通信、蜂窝移动通信、视频广播系统、宽带接入网等方面都取得了迅速的发展。
+
+   电话网络是最为普及而且资源最为丰富的传输网络，它的调制方式在经历了FSK、4-DOSK、QAM后，现在主要以脉冲编码调制（PCM）为主，最高传输速率可以达到56kbps。随着科技与经济的迅速发展，卫星通信在通信方式中也逐渐占有重要地位。1965年，国际卫星通信组织成立，并发射了第一课静止国际通信卫星，由此开启了卫星通信的大门。我国的同步通信卫星是在1984年4月升空并投入使用。由于卫星通信具有非线性特性，以BOSK、QPSK、OQPSK、x/4-QPSK为主的恒定包络调制技术得到了广泛的应用。同时，以QPSK、SQAM等为主的非恒定包络调制技术在经过改进后，以频谱集中、抗非线性失真、误码性能好、频谱利用率高等特点引起了人们的普遍关注。亚洲是世界上的蜂窝系统发展速度最快的地区，现代蜂窝移动通信系统中，调制方式主要以PSK、固定电平QAM和可变电平QAM为主。其中，可变电平的星形QAM能提供可变的传输速率，根据信道情况选用合适的调制方式。当信道失真严重时，多采用 4PSK 方式：当 SNR 较高时，多采用32或64电平的星形QAM方式。
+   
+   随着人类外太空探索步伐的不断前进，深空通信数字调制技术也得到了迅速的发展。通信系统多采用BPSK和QPSK等调制方式，但这两种方式在卫星通信中容易产生频谱扩展。基于此，经过大量的研究，CSDS（时空系统咨询委员会）建议采用与深空网络接收机结构相兼容的宽带有效调制技术，JPL（喷气推进实验室）也研究出一系列的深空探测任务调制方案。
+
+\chapter{\textbf{通信系统的搭建}}
+
+\section{\textbf{基本的通信系统搭建}}
+        基本的通信系统组成框图如图\textcolor[RGB]{0,0,255}{\ref{fig:基本的通信系统组成框图}}所示。
+                
+        \begin{figure}[!ht]
+        \centering
+         \includegraphics[width=0.9\textwidth]{figure/chapter1.pdf}
+         \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+          \caption{基本的通信系统组成框图}
+          \label{fig:基本的通信系统组成框图}
+        \end{figure}
+    
+    由上图可知，分为以下几个步骤：
+
+\begin{itemize}
+    \item 创建随机比特流
+    \item 位流转换为符号流
+    \item 星座调制映射符号
+    \item 增加噪音
+    \item 解调-将星座解调为符号
+    \item 将符号转换为位
+    \item BER计算
+\end{itemize}
+
+\section{\textbf{复杂通信系统的搭建}}
+
+复杂通信系统组成框图如图\textcolor[RGB]{0,0,255}{\ref{fig:复杂通信系统的组成框图}}所示。
+                
+        \begin{figure}[!ht]
+        \centering          
+        \includegraphics[width=0.9\textwidth]{figure/chart2.pdf}
+       	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+          \caption{复杂通信系统的组成框图}
+          \label{fig:复杂通信系统的组成框图}
+        \end{figure}
+
+接下来重点分析一下我为什么需要搭建这个系统及其各个模块的具体作用。
+
+\textbf{1.信源}：用来产生信号，这里的信号可以是数字信号也可以是模拟信号。整个过程中传输的是数字信号，但是产生的也可以是模拟信号，因为在整个模型中有一个关键的部件是信源编码可以把信源产生模拟信号转换成数字信号。
+
+\textbf{2.信源编码}
+
+信源编码有两个作用：
+
+\begin{enumerate}[itemindent=2em,label=(\arabic*)]	
+	\item 提高信号传输的有效性。
+	\item 完成模数转换（A/D转换）
+\end{enumerate}
+
+\textbf{\textit{首先}}要理解什么是信号传输的有效性？接下来举一个简单的例子。例如：有两辆卡车都可以装5000千克，其中一辆实际装了3000千克，另一辆实际装了4000千克。那么可以说实际装4000千克的卡车有效性更好。在通信中“有效性”主要是指\textbf{在一个码元中包含的二进数多}的有效性就比较好。
+
+\textbf{\textit{其次}}需要知道是利用什么方法提高了有效性？通过\textbf{压缩编码技术}减少码元的数目来降低码元速率。码元数目减少了，但是要传输的二进制数不变，那么每个码元中包含的二进制数就会增多，有效性得以提高。完成模数转换（A/D转换）的方法具体为：当信源产生的是模拟信号时，信源编码器可以把模拟信号转换成数学信号，来实现模拟信号和数字信号的转变。
+
+\textbf{3.信道编码}
+
+信道编码的作用：进行差错控制（实质就是对要传输的码元进行监督看是否在传输过程中出现错误）简单了解一下是如何进行差错控制的，信号在传输过程中会受到噪声的干扰，在通信中噪声是不能消除的，理性信道是没有噪声的，但是实际在传输过程中，噪声并不能消除。这些噪声会导致传输的信号出现错误，为了减小差错，在本来要传输的码元中加入“监督码元”来监督传输的码元是否错误。接收方通过加入的监督码元来发现错误和纠正错误。加入“监督码元”的过程称为信道编码，是有信道编码器来实现。
+
+\textbf{4.加密与解密}
+
+这个模块在框图中并没有体现出来，是因为加解密及其相关算法不为本实验的重点部分，但是在实际传输的时候至关重要，因此在这里作简要说明。数字信号在传输过程中可以对数字信号进行加密，实现信号的保密传输。为了保证所传信息的安全，人为地将被传输的数字序列扰乱，即加上密码，这个处理过程叫做加密。在接收端对受到的数字序列进行解密，恢复原来信息。
+
+\textbf{5.数字调制与解调}
+
+数字调制的作用：把数字基带信号的频谱帮到高频处，形成适合在信道中传输的带通信号。基本的数字调制方式有：振幅键控（ASK）、频移键控（FSK）、绝对相移键控（PSK）、相对（差分）相移键控（DPSK）。
+
+在接收端可以采用相干解调或非相干解调还原数字基带信号。
+
+\textbf{6.同步}
+
+收发两端的信号在时间上保持步调一致。例如：课堂上，老师想要小明来回答问题，老师首先要点小明的名字，听到自己的名字被点时，小明会站起来，准备好听问题然后回答问题。这个过程同学们可以类比成同步。在通信中传输数字信号时间，为了保证信号的可靠和准确有序，在传输的码元中会加入同步信息（同步信息就是老师叫“小明”），接受方收到同步信号后会准备好接受信号。同步是数字通信系统中特有的，是数字通信系统的一部分。
+
+  
+\chapter{\textbf{实验仿真与结果}} 
+    \section{\textbf{简要通信系统搭建}}
+    \subsection{\textbf{创建随机比特流}}
+    
+这是传输的第一步。其实在实际的通信系统中，这可以是一个有意义的数据，比如文件、电影等等。但在大多数模拟甚至在现实生活中测试使用随机数序列(随机位)作为输入数据。
+
+    \textbf{【代码思路】}：
+
+    利用randi生成随机序列，stem绘制对应的点。
+    
+    代码如下所示：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{Creating_Random_BitStream.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:创建随机比特序列的运行结果}}所示（具体图像见下一页）：
+
+        \begin{figure}[!ht]
+        \centering         
+        \includegraphics[width=0.6\textwidth]{figure/fig1.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{创建随机比特序列的运行结果}
+          \label{fig:创建随机比特序列的运行结果}
+        \end{figure}
+    
+       \subsection{\textbf{比特序列映射为符号序列}}
+现在我们把一系列的比特转换成一系列的符号。若使用 4QAM调制（正交幅度调制），则两位比特序列映射成一个符号。(第00位-> 符号0，第01位-> 符号1，第10位-> 符号2，第11位-> 符号3)。
+
+对于4QAM调制，传输波信号形具有如下形式：
+\begin{equation}
+	U_m(t)=A_{mc}g_T(t)cos(2\pi f_ct)+A_{ms}g_T(t)sin(2\pi f_ct),m=1,2,\dots ,M
+\end{equation}
+
+其中，$A_{mc}$、$A_{ms}$为幅度电平集，通过将k比特序列映射成信号振幅得到。
+
+因此QAM信号可看成一种数字振幅和数字相位联合调制的形式。因此传输的QAM信号波形可以表示为：
+\begin{equation}
+	U_{mn}(t)=A_{m}g_T(t)cos(2\pi f_ct+\theta _n),m=1,2,\dots ,M_1;n=1,2,\dots ,M_2
+\end{equation}
+其中，$k=k_1+k2,M_1=2^{k_1},M_2=2^{k_2}$,k是一个QAM信号可以传输的比特数。
+
+    【代码思路】：
+
+    在前述代码的基础上，利用bi2de将比特序列映射为符号序列，stem绘制对应的点。代码如下：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{Coverting_Bit_Stream_into_Symbol_Stream.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:比特序列映射为符号序列的运行结果}}所示：
+
+        \begin{figure}[!ht]
+        \centering          
+        \includegraphics[width=0.7\textwidth]{figure/fig2.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{比特序列映射为符号序列的运行结果}
+          \label{fig:比特序列映射为符号序列的运行结果}
+        \end{figure}
+
+\subsection{\textbf{调制}}
+
+根据前述公式，可以得到QAM调制器的功能框图如下图\textcolor[RGB]{0,0,255}{\ref{fig:QAM调制器的功能框图}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[height=0.36\textwidth]{figure/add1.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{QAM调制器的功能框图}
+	\label{fig:QAM调制器的功能框图}
+\end{figure}
+
+星座调制映射符号，这一步是将每个符号映射到星座(I/Q 坐标上的点)，这个转换过程是用符号创建一个复数。第一眼看上去可能不太直观，但是插入一些数字$(e.b-2).* mod (1,2) + 2-1)$便可以很明显的看出来。代码如下：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{Modulation.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+4QAM调制的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:4QAM调制的运行结果}}所示：
+
+        \begin{figure}[!ht]
+        \centering         
+        \includegraphics[height=0.3\textwidth]{figure/fig3.pdf}
+  		\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{4QAM调制的运行结果}
+          \label{fig:4QAM调制的运行结果}
+        \end{figure}
+    
+16QAM调制的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:16QAM调制的运行结果}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[height=0.3\textwidth]{figure/add2.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{16QAM调制的运行结果}
+	\label{fig:16QAM调制的运行结果}
+\end{figure}
+
+  \subsection{\textbf{加噪}}
+
+下一步是将调制后的数据传输到空间中。但是这种传动没有特定的数学过程(即使在实际系统中，这种传动本身也需要非常复杂的技术)。一旦信号进入空间(通道) ，各种各样的噪声被添加。对于这一部分，需要生成噪声部分并将噪声添加到信号中。这两个过程可以由一个名为 awgn ()的函数完成。代码如下：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{AddNoise.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+4QAM加噪后的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:4QAM加噪的运行结果}}所示：
+\begin{figure}[!ht]
+        \centering         
+        \includegraphics[width=0.7\textwidth]{figure/fig04.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{4QAM加噪的运行结果}
+          \label{fig:4QAM加噪的运行结果}
+\end{figure}
+
+16QAM加噪后的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:16QAM加噪的运行结果}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.7\textwidth]{figure/add3.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{16QAM加噪的运行结果}
+	\label{fig:16QAM加噪的运行结果}
+\end{figure}
+
+下面是显示4QAM条件下不同各种噪声强度(AWGN)下的信号星座图。改变噪声强度(AWGN)的值，绘制的结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:不同噪声强度下的4QAM星座图}}所示：
+
+        \begin{figure}[!ht]
+        \centering         
+        \includegraphics[width=0.7\textwidth]{figure/fig4.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{不同噪声强度下的4QAM星座图}
+          \label{fig:不同噪声强度下的4QAM星座图}
+        \end{figure}
+    
+    16QAM条件下不同噪声强度的星座图如下图\textcolor[RGB]{0,0,255}{\ref{fig:不同噪声强度下的16QAM星座图}}所示：
+    
+    \begin{figure}[!ht]
+    	\centering         
+    	\includegraphics[width=0.7\textwidth]{figure/add4.pdf}
+    	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+    	\caption{不同噪声强度下的16QAM星座图}
+    	\label{fig:不同噪声强度下的16QAM星座图}
+    \end{figure}
+由上图可以发现，与未引入高斯白噪声时接收信号的星座图相比，在信道中引入了高
+斯白噪声后接收信号的星座图并不是准确无误地只分布在四个信号点处，且星座图的分布与信噪
+比SNR有关；SNR越小，星座图分布的越分散；SNR越大，星座图分布的越集中。随着噪声强度(AWGN)的增大，星座图的点越集中，各个点之间的距离越小，这证明了系统性能越好，误码率越低。
+
+\subsection{\textbf{解调}}
+
+该步骤实现将接收到的星座图信号点转化为符号流，具体方法为计算接收信号与发送信号之间的
+距离测度，根据最小值进行判决，从而恢复为符号流，在MATLAB中采用的函数为qamdemod()函数。
+
+正交振幅（QAM）已调信号的解调和检测:
+\begin{equation}
+U_m(t)=A_{mc}g_T(t)cos(2\pi f_ct+\phi _t)+A_{ms}g_T(t)sin(2\pi f_ct\phi _t)+n(t)
+\end{equation}
+
+如在解调器中已得到载波估计相位，则相干基函数为:
+\begin{equation}
+\psi _1(t)=\sqrt{\frac{2}{\varepsilon _g} } cos(2\pi f_ct+\widehat{\phi } ),\psi _2(t)=\sqrt{\frac{2}{\varepsilon _g} } sin(2\pi f_ct+\widehat{\phi } )
+\end{equation}
+
+所以可以得到$r_1,r_2$的值如下：
+\begin{equation}
+r_1=\int_{0}^{1} r(t) \psi _1(t)dt=A_{mc}\sqrt{\varepsilon _s} cos(\phi -\widehat{\phi } )+A_{ms}\sqrt{\varepsilon _s} sin(\phi -\widehat{\phi } )+n_csin\widehat{\phi }-n_scos\widehat{\phi }  
+\end{equation}
+\begin{equation}
+r_2=\int_{0}^{1} r(t) \psi _2(t)dt=A_{mc}\sqrt{\varepsilon _s} sin(\phi -\widehat{\phi } )+A_{ms}\sqrt{\varepsilon _s} cos(\phi -\widehat{\phi } )+n_csin\widehat{\phi }-n_scos\widehat{\phi }  
+\end{equation}
+非理想相位估计的影响：
+
+1）降低了信号分量的幅度，使SNR降低；
+
+2）部分正交信号泄漏到有用信号中，性能下降。
+
+
+QAM信号的解调和检测框图如下图\textcolor[RGB]{0,0,255}{\ref{fig:QAM信号的解调和检测框图}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.9\textwidth]{figure/add5.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{QAM信号的解调和检测框图}
+	\label{fig:QAM信号的解调和检测框图}
+\end{figure}
+
+检测器计算距离测度：
+\begin{equation}
+D(r,s_m)= \left \| r-s_m \right \| ^2,m=1,2,\dots ,M
+\end{equation}
+选择具有最小距离度量的信号，即为判决后的信号。
+代码如下：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{Demodulation.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:5dBSNR时解调后的结果}}所示：
+        \begin{figure}[!ht]
+        \centering         
+        \includegraphics[width=0.7\textwidth]{figure/fig5.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{5dBSNR时解调后的结果}
+          \label{fig:5dBSNR时解调后的结果}
+        \end{figure}
+
+接下来展示其他不同信噪比情况下的结果，10dB时的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:10dBSNR时解调后的结果}}所示：
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.7\textwidth]{figure/add6.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{10dBSNR时解调后的结果}
+	\label{fig:10dBSNR时解调后的结果}
+\end{figure}
+
+15dB时的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:15dBSNR时解调后的结果}}所示：
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.7\textwidth]{figure/add7.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{15dBSNR时解调后的结果}
+	\label{fig:15dBSNR时解调后的结果}
+\end{figure}
+
+20dB时的运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:20dBSNR时解调后的结果}}所示：
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.7\textwidth]{figure/add8.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{20dBSNR时解调后的结果}
+	\label{fig:20dBSNR时解调后的结果}
+\end{figure}
+
+从解调恢复后的符号流可以看出，SNR不同，解调恢复后的误码情况也不同。SNR值越大，说明
+噪声信号越小，则信道的性能越好，对信号影响越小，所以接收信号的星座图分布的越集中，判决错
+误的比特数就越少。从图\textcolor[RGB]{0,0,255}{\ref{fig:5dBSNR时解调后的结果}}可以看出，当SNR=5dB时，解调恢复后的信号和发送信号有不同，说明
+受高斯白噪声的影响，出现了判决错误，需要增大信噪比来接近这种问题。
+
+\subsection{\textbf{将符号序列转换为比特序列}}
+
+这一步是为了将符号转换成位流。 de2bi ()函数做这项工作。
+
+代码如下：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{Converting_a_Symbol_to_Bits.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:将符号序列转换为比特序列的运行结果}}所示（具体图像见下一页）：
+        \begin{figure}[!ht]
+        \centering         
+        \includegraphics[width=0.9\textwidth]{figure/fig6.pdf}
+		\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{将符号序列转换为比特序列的运行结果}
+          \label{fig:将符号序列转换为比特序列的运行结果}
+        \end{figure}
+
+\textbf{结论}：SNR=5dB时，由图\textcolor[RGB]{0,0,255}{\ref{fig:将符号序列转换为比特序列的运行结果}}可以看出，由于信道噪声较大，导致最后恢复的比特流与发送比特流相比，有
+较多误码。
+
+\subsection{\textbf{误码率计算}}
+
+【代码思路】：
+
+计算误码数占总数的比率即可。
+
+代码如下：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{BER_Calculation.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+运行结果如下图\textcolor[RGB]{0,0,255}{\ref{fig1:5dBSNR时的BER}},图 \textcolor[RGB]{0,0,255}{\ref{fig2:10dBSNR时的BER}},图\textcolor[RGB]{0,0,255}{\ref{fig3:15dBSNR时的BER}} 所示:
+\begin{figure*}[htbp] %通栏
+	\begin{minipage}[t]{0.33\linewidth} %调节两个子图左右间距
+		\centering
+		\includegraphics[width=0.8\textwidth]{figure/extend1.pdf} %调节单个子图大小
+		\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+		\caption{5dBSNR时的BER} %子图下标题
+		\label{fig1:5dBSNR时的BER} %引用标签
+	\end{minipage}%
+	\begin{minipage}[t]{0.33\linewidth}
+		\centering
+		\includegraphics[width=0.8\textwidth]{figure/extend2.pdf} %调节单个子图大小
+		\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+		\caption{10dBSNR时的BER}
+		\label{fig2:10dBSNR时的BER}
+	\end{minipage}%
+	\begin{minipage}[t]{0.33\linewidth}
+		\centering
+		\includegraphics[width=0.8\textwidth]{figure/extend3.pdf} %调节单个子图大小
+		\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+		\caption{15dBSNR时的BER}
+		\label{fig3:15dBSNR时的BER}
+	\end{minipage}
+\end{figure*}
+
+由上面的数据可以看出，SNR值越大，误码率越小。在本实验中，选取的比特序列N=1000时，当SNR≥
+15dB时，计算得误码率为0，说明此时发送信号和解调恢复后的信号完全相同，判决没有错误。所以
+可以推断在实际通信系统中，SNR≥15dB时说明噪声很小，信号受高斯白噪声影响几乎可以忽略不计。
+
+\section{\textbf{编码}}
+
+\subsection{\textbf{信源编码}}
+
+根据上下文的不同，信源编码的定义可能会有一些变化。第一种定义是“将原始数据(用户数据)转换为特定的二进制序列”。信源编码的另一种定义类型(根据参考文献)是将源数据转换为能够最小化传输数据所需带宽的形式。简而言之，这只是“数据压缩”的另一个名称。
+
+\subsection{\textbf{信道编码}}
+
+\textbf{1.信道编码的基本做法}
+
+在发送端给被传输的信息序列附加上一定的监督码元，这些多余的监督码元之间
+有某种确定的关联规则（约束关系）。之后，接收端按照这种既定的规则检验信息码元和监督码元之间
+的关系，一旦传输中发生错误，则信息码元和监督码元之间的关系将受到破坏，从而可以发现甚至纠正
+错误。信道编码基本可以分为分组码和卷积码，\textcolor{red}{其中汉明码和循环码均属于线性分组码}，因此分别针对\textbf{汉明码、循环码、卷积码、一般的线性分组码}进行仿真，分析不同信道编码的特点和性能。
+
+\textbf{2.信道编码的基本问题}
+
+如前所述，编码是在原始数据中添加一些冗余位，这些冗余位将用于检测和纠正译码过程中的错误。编译码算法有很多种，各有优缺点。因此，当我们实现编码/解码块时，总会遇到以下问题。
+
+\begin{itemize}
+    \item 需要添加多少冗余位才能最小化冗余位的数量并最大限度地纠错？
+    \item 哪种编码/解码算法最适合我正在实现的通信系统。
+\end{itemize}
+
+这些问题没有一个简单/明确的答案。
+
+一般来说，添加的冗余位越多，就会有更高的错误检测/纠正能力。但是添加的冗余位越多，吞吐量就越低，因为传输的比特中应该为冗余位分配更多的部分，而不是为要发送的信息分配。因此，必须仔细确定为冗余位分配多少位。
+
+幸运的是，在大多数移动通信系统中，已经有人为这些问题找到了答案。例如，在 LTE 或 WCDMA 系统中:3GPP 规范指定了编码/解码过程的所有细节。例如，在 LTE 情况下，3GPP 36.212指定编码算法和相关参数。
+
+信道编码是一种将“原始数据位”替换为“其他一些位(通常比原始位长)”的方法。例如，最简单的编码如下:
+
+0-> 0000: 将原始资料内的「1」全部替换为「0000」， 1-> 1111: 将原始数据中的所有“1”替换为“1111”。编码的另一个例子是像 RS 232通信一样增加奇偶位，原始七位数据—— > 原始七位数据 + 一个奇偶位。
+
+在通信系统中，我们通常把“原始数据”称为“消息”，把经过编码的数据称为“代码”。在所有的编码过程中，编码字的长度大于“消息”的长度，这意味着在编码过程中一些额外的位被添加到原始数据(消息)中，这些额外的位被称为“冗余位”。这个领域的大多数专家都会提出类似于“香农定理”的东西。但是我们应该用直观的方式来看待这个问题，而不是提出这样一个可怕的词汇。
+
+回顾一下在前一节中经历的简单的无线通信过程。在这个过程中，最大的问题是什么？答案是“噪音”，它是由“通道”添加的。正如你所猜测的那样，当接收机将接收到的信号解调到位流中时，这种噪声会产生很多误差。
+
+解决这个问题的办法是什么？我们可以考虑两种可能的选择。
+\begin{itemize}
+    \item 使通道无噪声.
+    \item 使用一些方法来检测和纠正错误
+\end{itemize}
+
+分析得：第一种选择在无线通信领域几乎是不可能的；如果是有线通信，至少可以尝试降低信道中的噪声，但在无线通信中，几乎不可能直接从信道中去除噪声。这意味着唯一的选择是发展一些方法(算法)来检测和纠正由噪声信道引起的误差。这就是“编码”的主要动机。
+
+编码的主要思想是以一种非常特殊的方式(不是随机/任意的方式)向原始数据中添加一些额外的比特(我们称之为冗余比特) ，这样它们就可以用来检测错误的确切位置并进行纠正。在通信链路中，为此添加了以下两个块。“编码”是添加冗余位的过程，“解码”是从接收到的数据中提取纠错位的过程。更详细地说，这种编码通常发生在两个步骤中，称为\textbf{信源编码和信道编码}。
+
+\section{\textbf{分组码}}
+
+
+分组码(Block Code)是一种将整个输入数据流分割成小块，用另一个小块(Codeword)代替小块(Message)的编码方法。进入编码函数的小块称为“消息”，从编码函数中出来的块称为“代码”。我们还用符号(n，k)表示这个过程。N 是代码字(输出)的位数，k 是消息(输入)的位数。N 总是大于 k，这意味着输出的长度(Codeword)总是大于输入的长度(Message)。
+
+ 分组码的一个示例如下图\textcolor[RGB]{0,0,255}{\ref{fig:分组码示例}}所示。在本例中，我们将输入数据流分成4个位块，并将每个块替换为7个位块。下面显示了每个可能的4位块(输入 = 消息)和7位块(输出 = 代码)之间的映射表，即（7，4）码。
+
+        \begin{figure}[!ht]
+        \centering         \includegraphics[width=0.9\textwidth]{figure/Matlab_Communication_BlockCoding_02.png}
+		\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{分组码示例}
+          \label{fig:分组码示例}
+        \end{figure}
+
+\subsection{\textbf{基本概念}}
+
+\textcolor{red}{将信源的信息序列分成独立的块进行处理和编码}，称为分组码。编码时将每k个信息位分为一组进行独立处理，变换成长度为n（n>k）的二进制码组。简单实用编码包括\textcolor{red}{奇偶监督码、二维奇偶监督码、恒比码、正反码}，其中奇偶监督码和分组码又同属于代数码。分组码一般用符号（n，k）表示，其中n是码组的总位数，又成为码组的长度（码长），k是码组中信息码元的数目，n–k= r 为码组中的监督码元数目。在分组码中，把码组中“1”的个数目称为码组的重量，简称码重。把两个码组中对应位上数字不同的位数称为码组的距离，简称码距。码距又称汉明距离。
+
+
+在线性分组码中，两个码字对应位上数字不同的位数称为码字距离，简称距离，又称汉明距离。
+编码中各个码字间距离的最小值称为最小码距d，最小码距是衡量码组检错和纠错能力的依据。
+
+纠检错能力：
+
+1、为检测e个错码，要求最小码距 d0 ≥ e + 1;
+
+2、为纠正t个错码，要求最小码距 d0 ≥ 2t+ 1;
+
+3、为纠正t个错码，同时检测e个错码，则要求最小码距d0 ≥ e + t+1（e>t）。
+
+\subsection{\textbf{涉及的数学知识}}
+
+\textbf{1.有限域运算}
+
+有限域初步知识：Galois域（迦罗华域）。gfconv(a，b，p): a，b 是表示多项式的行向量。P 是质数。结果是一个整数介于0和(p-1)之间的行向量。例如，如果 p 为2，则结果向量由二进制数组成。
+
+有限域：指有限个元素的集合，可按规则进行代数四则运算，且运算结果仍属于集合中的有限元素。
+
+下面是一个例子，输入输出如下所示，其中$Msg$是输入的信息序列，$GenPoly$是生成多项式，$codeWord$是最终的编码结果，即在伽罗华域的结果。
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L1.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+对于二元域，记为$GF(2)$，其内码元满足模二运算。二元扩展域$GF(2^n)$：由$GF(2)$元素的一切长度为n的序列组成
+的集合（二进制数组的集合）。
+
+设$x,{x}' \in GF(2^n),\alpha \in GF(2^n)$
+
+则加法运算为：
+\begin{equation}
+	x\oplus {x}'=(x_{n-1}\oplus {x}'_{n-1},x_{n-2}\oplus {x}'_{n-2},\dots ,x_1\oplus {x}'_1,x_0\oplus {x}'_0)
+\end{equation}
+
+乘法运算为：
+\begin{equation}
+	a\cdot x = (\alpha \cdot x_{n-1},\alpha \cdot x_{n-2},\alpha \cdot x_1,\alpha \cdot x_0)
+\end{equation}
+
+
+\textbf{2.矩阵运算}
+
+\subsection{\textbf{基本的线性分组码}}
+
+\textbf{1.奇偶监督码}
+
+码字由n个码元组成，n–1个信息码元，另一码元为奇（偶）监督码元
+—— (n,n–1)奇偶监督码，码率(n–1)/n。
+
+公式为：
+\begin{equation}
+	C=(C_{n-1},C_{n-2},\dots,C_1,C_0=\sum_{i=1}^{n-1}C_i )
+\end{equation}
+
+因此奇偶监督码可检测到奇数个错误图样，如果错误个
+数为偶数则无法检测。
+
+例子如下：考虑(4，3)偶监督码，则信息比特、检验比特、码字三者的关系如下表\textcolor[RGB]{0,0,255}{\ref{table1}}所示：
+
+\begin{table*}[hbp]%t的含义是放在顶端，现在不让在顶端试一试
+	% increase table row spacing, adjust to taste
+	\renewcommand{\arraystretch}{1.3}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{(4，3)偶监督码信息比特、检验比特、码字三者的关系}
+	\label{table1}
+	\centering
+	\begin{tabular}{ccccccccc}
+	%	\toprule
+		%A & N=3 1 &N=5 & N=7 & N=9 \\
+		%Loss function & Steg-img PSNR(db) & Deco-img PSNR(db) & Steg-img SSIM & Deco-img SSIM \\
+		信息比特 & 000  & 100 & 010 & 110 & 001 & 101 & 011 & 111  \\
+	%	\midrule
+		检验比特 &\textcolor{red}{0} & \textcolor{red}{1} & \textcolor{red}{1} & \textcolor{red}{0} & \textcolor{red}{1} & \textcolor{red}{0} &\textcolor{red}{0} & \textcolor{red}{1} \\
+		码字 & 000\textcolor{red}{0}  & 100\textcolor{red}{1} & 010\textcolor{red}{1} & 110\textcolor{red}{0} & 001\textcolor{red}{1} & 101\textcolor{red}{0} & 011\textcolor{red}{0} & 111\textcolor{red}{1} \\
+	%\bottomrule
+	\end{tabular}
+\end{table*}
+
+其误码率的计算如下：
+\begin{equation}
+	P_e=C_{4}^{2}p^2(1-p)^2+C_{4}^{4}p^4=6p^2(1-p)^2+p^4
+\end{equation}
+若$p=0.001$，则$P_e=6×10^{-6}$。
+
+
+\textbf{2.恒比码}
+
+每个码组中“1”和“0”的个数保持恒定，因而比值恒定。我国传统电传通信中的“5中取3码”——每个5bit码组中须含有3
+个“1”(2个“0”)，总数共有$C_{5}^{3}=C_{5}^{2}=10$
+
+\textbf{3.汉明码}
+
+能纠正单个随机错误的线性分组码.这一部分在下一部分会进行详细的介绍，在此不赘述。
+
+
+\section{\textbf{汉明码}}
+
+\subsection{\textbf{编码方法}}
+
+与其他的错误校验码类似，汉明码也利用了\textbf{奇偶校验位}的概念，通过在数据位后面增加一些比特，可以验证数据的有效性。利用一个以上的校验位，汉明码不仅可以验证数据是否有效，还能在数据出错的情况下指明错误位置。
+
+奇偶校验是一种\textbf{添加一个奇偶位用来指示之前的数据中包含有奇数还是偶数个1}的检验方式。在传输过程中，若有奇数个位发生改变，则可以检测出错误（同时奇偶位本身也可能改变）。一般情况下，奇数个1时设定奇偶位为1；偶数个1时设定奇偶位为0，即原始数据和奇偶位组成的新数据中总共包含\textbf{偶数个1}。
+
+但是\textbf{奇偶校验并不总是有效}，若有偶数个位发生变化，则奇偶位仍正确，但无法检测出错误。进一步来说，即使奇偶校验检测出了错误，也无法指出或确定具体的错误位置，难以更正，只能将数据整体丢弃并且重新传输。在一个噪音较大的环境中很难成功传输数，即使奇偶校验的效果不够理想，但它的空间开销很小——只需要额外的一位。一旦它确定了出错的位置，奇偶校验就能恢复数据。在一个7位的信息中，单个数据位出错有7种可能，因此3个\textbf{错误控制位}就可以确定出错位置。
+
+例子：假设数据码为1101，此时D1=1、D2=1、D3=0、D4=1，在P1编码时，先将D1、D2、D4的二进制码相加，结果为奇数3，校验码P1对奇数结果编码为1，偶数结果为0（偶校验法），因此有：
+
+D1+D2+D4=3,P1=1;
+
+D1+D3+D4=2,P2=0;
+
+D2+D3+D4=2,P3=0;
+
+参照下图\textcolor[RGB]{0,0,255}{\ref{fig:数据码的位置表}} 的位置表（P1 P2 D1 P3 D2 D3 D4）：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.5\textwidth]{figure/extend4.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{数据码的位置表}
+	\label{fig:数据码的位置表}
+\end{figure}
+
+可得：汉明码处理的结果是1010101，其中每个校验码都是以三个数据码为基准进行编码的。从编码形式上，汉明码的校验很严谨本例中通过对4个数据位的3个位的3次组合检测来校验与修正具体码位（但只允许一个位出错；多于1且偶数个位出错时，校验仍正确，会误判；多于1但奇数个位出错则无法定位）。在校验时则把每个校验码与各自对应的数据位值相加，结果为偶数（纠错代码为0）为正确，结果为奇数（纠错代码为1）则说明当前汉明码所对应的三个数据位中有错误，此时再通过其他两个校验码各自的运算来确定错误的位。
+
+\subsection{\textbf{校验方法}}
+
+在接收端通过纠错译码自动纠正传输中的差错来实现码纠错功能，称为\textbf{前向纠错FEC}。在数据链路中存在大量噪音时，FEC可以增加数据吞吐量。通过在传输码列中加入冗余位(也称纠错位)可以实现前向纠错。但这种方法比简单重传协议的成本要高。汉明码利用奇偶块机制降低了前向纠错的成本。
+
+下列算法可以为任意位数字产生一个可纠一位错的汉明码，如图\textcolor[RGB]{0,0,255}{\ref{fig:为任意位数字产生一个可纠一位错的汉明码的算法}}所示：
+
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.8\textwidth]{figure/extend5.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{为任意位数字产生一个可纠一位错的汉明码的算法}
+	\label{fig:为任意位数字产生一个可纠一位错的汉明码的算法}
+\end{figure}
+
+\subsection{\textbf{MATLAB实操}}
+
+以下是（7，4）汉明码的编译码例子。Input：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L2.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L3.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+\textbf{结论}：从上面输出结果可以看出，信息码元矩阵与生成矩阵生成，便得到了5×15阶的编码结果。将信息码
+序列和译码结果相比，完全一致，说明译码正确。在实际的通信系统中，对于线性分组码的译码，实际
+上是由译码器收到编码序列y后，根据$s=yH^T$得到一个y的伴随式（校正子），再根据$s=eH^T$得到错误
+图样，最后根据$c=y+e$得到译码结果。
+
+
+下面用matlab举出另外一个例子，以下是（15，4）汉明码的编译码例子：
+
+
+Input：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L4.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L5.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+结论同上，在此不赘述。
+
+\section{\textbf{循环码}}
+
+\subsection{\textbf{基本概念}}
+
+循环码是线性码的一个重要的子类，它有以下\textbf{两大特点}：
+
+1.码的结构可以用代数方法来构造和分析，并且可以找到各种实用的译码方法；
+
+2.由于其循环特性，编码运算和伴随式计算，可用反馈移位寄存器来实现，硬件实现简单。
+
+定义：循环码为无权码，每位代码无固定权值，任何相邻的两个码组中，仅有一位代码不同。
+一个(n,k)线性分组码C，若它\textbf{的任一码字的每一循环移位寄存器都是C的一个码字}，则称C是一个循环码。
+
+循环码字可以用码多项式表示：
+\begin{equation}
+	C={\left \{ c_{n-1}c_{n-2}\dots c_1c_0 \right \} }\Leftrightarrow C(x)=c_{n-1}x^{n-1}+c_{n-2}x^{n-2}+\dots +c_1x+c_0
+\end{equation}
+
+\subsection{\textbf{性质与定理}}
+
+关于循环码，有如下三个定理：
+
+\textbf{\textit{定理1}}：(n, k) 循环码中，必定存在一个次数最小的唯一码多
+项式 g(x)，称为生成多项式，该码集中任意码字的码多项式必为 g(x) 的倍式。 非系统循环
+码的生成：$C(x)=u(x)g(x)$。g(x)如下：
+\begin{equation}
+	g(x)=x^r+g_{r-1}x^{r-1}+\dots +g_1x+1
+\end{equation}
+
+\textbf{\textit{定理2}}：当且仅当 g(x) 是$x^n+1$的 r=n−k次因式时，g(x)是(n, k) 循环码的生成多项式。
+
+\textbf{\textit{定理3}}：(n, k) 循环码的校验多项式为
+\begin{equation}
+	h(x)=\frac{x^n+1}{g(x)} =h_kx^k+h_{k-1}x^{k-1}+\dots +h_1x+h_0
+\end{equation}
+
+ 举例：(7, 4)循环码的第12个码字$c_{12}$的码多项式为$C(x) = x^6+x^4+x^3$，写出左循环移位3次的码字。i=3，$x^3C(x)=x^9+x^7+x^6$，与$x^7+1$作除法，得$C’(x) =x^6+x^2+1$,对
+应码字\textbf{1000101}。
+因此循环码生成多项式g(x)与生成矩阵的关系如下所示：
+\begin{equation}
+G(x)=\begin{bmatrix}x^{k-1}g(x)
+	\\x^{k-2}g(x)
+	\\\vdots 
+	\\g(x)
+\end{bmatrix}\Leftrightarrow c(x)=uG=(u_{k-1}u_{k-2}\dots u_0)\begin{bmatrix}x^{k-1}g(x)
+	\\x^{k-2}g(x)
+	\\\vdots 
+	\\g(x)
+\end{bmatrix}
+\end{equation}
+
+循环码生成多项式的特点：
+
+g(x)的0次项是1；g(x)唯一确定，即它是码多项式中除0多项式以外次数最低的多项式；循环码每一码多项式都是g(x)的倍式，且每一个小于等于(n–1)次的g(x)倍式一定是码多项式；g(x)的次数为(n–k)；g(x)是$x^n+1$的一个因子。
+
+根据循环特性，由一个码多项式的模运算可产生多个码字：
+\begin{equation}
+	C^{(i)}(x)=x^iC(x) \quad  mod \quad  (x^n+1)
+\end{equation}
+
+
+多项式的模运算与整数的模运算类似：给定任意两个系数在GF(2)上的多项式a(x)和p
+(x)，一定存在有唯一的多项式Q(x)是a(x)除以p(x)的商式，r(x)是a(x)除以p(x)的余式，在模p(x)运算下，$a(x)\equiv r(x)[mod\quad p(x)]$，记a(x) 除以p(x)
+的余式为$[]a(x)]_{mod p(x)}$
+
+\subsection{\textbf{MATLAB实例}}
+
+下面是一个(7,4)循环码。Input：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L6.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L7.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+下面用matlab举出另外一个例子，为(15,4)循环码。
+
+Input:
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L8.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{L9.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+由上面两个例子显然可以发现信息序列和译码序列是一致的，这也体现了循环码的某些优点和优越性。
+
+归纳如下：在实际通信系统中，循环码可采用伴随多项式译码，具体步骤如下：
+
+\textbf{\textit{Step1}}:对最可能出现的错误图样计算相应的伴随多项式:
+\begin{equation}
+	S(x)=r(x)\quad mod \quad g(x)=e(x) \quad mod \quad g(x)
+\end{equation}
+并构造伴随式——错误图样表$[S,e]$；
+
+\textbf{\textit{Step2}}:根据接收码式计算伴随多项式；$S_(x)=r(x)modg(x)$
+
+\textbf{\textit{Step3}}:由伴随式S查错误图样e；
+
+\textbf{\textit{Step4}}:对接收码字进行纠错，得到发送码字的估计值：$\widehat{r} =r-e=r\oplus e$
+
+\textbf{\textit{Step5}}:循环码可以用移位寄存器实现伴随式译码
+
+\section{\textbf{线性（分组）码}}
+
+\subsection{\textbf{基本概念和性质}}
+
+线性分组码数学定义：编码前信息码元空间$U^k$，经映射f，
+编码后码字空间$C^n$，即：
+\begin{equation}
+	f:U^k\to C^n,n>k
+\end{equation}
+
+若 f 进一步满足线性关系,即：
+\begin{equation}
+f(\alpha u\oplus \beta {u}' )=\alpha f(u)\oplus \beta f ({u}')\quad  \alpha ,\beta \in GF(2)=\left \{ 0,1 \right \} , u,{u}' \in U^k		
+\end{equation}
+则称 f 为线性编码映射，进
+一步若 f 为一一对应映射，则 f 为唯一可译线性编码。由 f 编写
+成的码 c 称为线性分组码。
+
+分组：按每k个信息位进行编码，输出n位码，记为(n,k) 码。编
+码效率k/n。
+
+线性：码字集中任意码字的线性组合仍是码字。全零序列也是
+线性分组码中的一个码字。
+
+线性分组码中任意两个不同码字间汉明距离的最小值称为码组的最小距离:
+\begin{equation}
+	d_{min}=\underset{c_i,c_j,i\ne j}{min} d(c_i,c_j)
+\end{equation}
+
+除全零码外，码字的最小重量称为码组（字）的最小重量$W_{min}=\underset{c_i\ne 0}{min} W(c_i)$,线性分组码各码字之间的最小距离等于某非零码字的最小汉明重量$ W_{min}=d_{min}$。
+
+\textbf{线性分组码的判断依据}：码字集合对加法封闭，包含全零序列。
+
+\textbf{1.生成矩阵}
+
+构造：编码位高位直接对应信息位；编码位低位由信息位组合而成。c = uG。设信息码元序列为u，长度为k，由c=uG可以得到一个n位的码组，也即由k个信息位经过一个线性变换矩阵G产生。G即为生成矩阵。
+\begin{equation}
+	c=uG=u\begin{pmatrix}g_1
+		\\g_2
+		\\\vdots  
+		\\g_k
+		
+	\end{pmatrix}=(u_1u_2\dots u_k)\begin{pmatrix}g_{11}
+		& \dots  & g_{1n}\\
+		\vdots & \vdots  & \vdots \\
+		g_{k1}  & \dots  & g_{kn}
+	\end{pmatrix}
+\end{equation}
+\begin{equation}
+	G=\begin{pmatrix}g_1
+		\\g_2
+		\\\vdots  
+		\\g_k
+		
+	\end{pmatrix}=\begin{pmatrix}g_{11}
+		& \dots  & g_{1n}\\
+		\vdots & \vdots  & \vdots \\
+		g_{k1}  & \dots  & g_{kn}
+	\end{pmatrix}
+\end{equation}
+若生成矩阵可以分解成两个子块，G=[I;Q]其中I 为k阶单位矩阵，Q为k×(n−k)阶矩阵，则c为\textbf{系统码}，又称为组织码，G为系统码的生成矩阵（典型生成矩阵）。
+
+\textbf{系统码与非系统码}：若信息分组以不变的形势出现在线性分组
+码的任意k位（一般为前k位），则称此码组为系统码，否则为
+非系统码。（如果编码输出的比特流中原样包含了信息比特，
+叫系统码。编码输出中的这些原始信息位也叫系统位。）
+
+生成矩阵特性：
+\begin{itemize}
+	\item 生成矩阵G一定是k行n列的k×n阶矩阵，G的每行构成一行矢量，共有k个矢量；
+	\item 线性分组码的每个码组（字）是生成矩阵G各行矢量的线性
+	组合。
+	\begin{equation}
+		c=uG=(u_{k-1}\dots u_1u_0)\begin{pmatrix}g_1
+			\\g_2
+			\\\vdots  
+			\\g_k
+			
+		\end{pmatrix}=u_{k-1}g_1+u_{k-2}g_2+\dots +u_1g_{k-1}+u_0g_k
+	\end{equation}
+
+	\item  G的每一行是一个码字;生成矩阵G的各行线性无关;
+	\item  对非系统码的生成矩阵，总可以经过初等行变换及列交换
+	构造成另一等价的系统码的生成矩阵，并且这两个线性分组
+	码检、纠错性能相同。
+\end{itemize}
+
+\textbf{2.监督矩阵}
+
+由分组码的生成矩阵得到其监督矩阵。
+\begin{equation}
+	H\cdot 0^T=C^T,(P\vdots I)\cdot C^T=0^T
+\end{equation}
+一般情况时，一个 (n, k) 线性分组码的H矩阵中的 (n–k) 行对应(n–k) 个线性监督方程组，已确定 (n–k) 个监督码元。H即为线性分组码的监督矩阵，(n–k)×n阶矩阵。
+\begin{equation}
+	H=\begin{pmatrix}h_{11}
+		& \dots   & h_{1n}\\
+		\vdots & \vdots  & \vdots \\
+		h_{n-k,1}  & \dots  & h_{n-k,n} 
+	\end{pmatrix}
+\end{equation}
+如果H=(P:I)，其中I为(n–k) 阶方阵，则H称为典型监督矩阵。
+
+监督矩阵的特性：
+\begin{itemize}
+	\item 由H矩阵可建立线性分组码的线性方程组，H矩阵共有(n−k)行，其中每行代表一个线性方程的系数，表示求一个监督位的线性方程；
+	\item H矩阵的每行与它的分组码中的一个码字的内积为0；
+	\item 任何一个(n, k)线性分组码的H矩阵共有(n−k)行，且每行线性无关；
+	\item 一个(n,k,d)线性分组码，如要纠正小于等于t个错误，则其充要条件是H矩阵中任何2t列线性无关，由于最小距离d=2t+1，所以也相当于要求H矩阵中任意(d−1)列线性无关。
+	\item 由系统码的典型生成矩阵G可以方便的得到典型监督矩阵H。
+\end{itemize}
+
+
+\subsection{\textbf{MATLAB示例}}
+
+Input：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M1.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M2.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+下面用matlab举出另外一个例子,这个例子展示了如何生成任意长度的消息和代码字。这是(15,11)线性分组码的一个例子。
+
+Input:
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M3.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M4.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+\section{\textbf{卷积码}}
+
+\subsection{\textbf{基本概念和描述}}
+
+卷积码的一个重要标准是输出流上的每个位不仅受当前输入位的影响，而且还受以前输出位的影响。卷积码是一种信道编码，它从一个输入比特中产生两位编码比特。命名卷积码来自于两个输出位的生成方式。在数学上，它们是由如下所示的卷积的数学运算产生的。如图编码器的 n 位输出不仅与当前时段的k 位输入 u(l) 有关，还与存储在移位寄存器中的前面 m 个时段的输入信息$u(l–1)$到$u(l–m)$有关，记为(n,k,m)卷积码，常记为(n,k,K)卷积码。关于卷积码的示意图如下图\textcolor[RGB]{0,0,255}{\ref{fig:卷积码的示意图}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[width=0.7\textwidth]{figure/extend6.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{卷积码的示意图}
+	\label{fig:卷积码的示意图}
+\end{figure}
+
+设输入为$x(i)$，则经过卷积编码之后，输出的第一个比特为：
+\begin{equation}
+C_0(i)=\sum_{k=0}^{n} h(k)x(i-k)
+\end{equation}
+第二个比特为:
+\begin{equation}
+C_1(i)=\sum_{k=0}^{n} g(k)x(i-k)
+\end{equation}
+卷积码的编码描述有六种：
+\begin{itemize}
+	\item 离散卷积描述法
+	\begin{equation}
+		\begin{cases}v(l)=u_l\times G_0+u_{l-1}\times G_1+\dots +u_{l-i}\times G_i+\dots +u_{l-m}\times G_m=\sum_{h=0}^{m}u(l=h)G(h),0,1,2,\dots
+			\\
+			u(l)=0,l<0
+		\end{cases}
+	\end{equation}
+	\item 生成矩阵描述法
+	\begin{equation}
+		\begin{cases}v(0)=u(0)\times G_0
+			\\v(1)=u(0)\times G_1+u(1)\times G_0
+			\\v(2)=u(0)\times G_2+u(1)\times G_1+u(2)\times G_0
+			\\\vdots 
+			\\v(m)=u(0)\times G_m+u(1)\times G_{m-1}+\dots +u(m-1)\times G_1+u(m)\times G_0
+			\\\vdots
+			\\v(l)=u(l-m)\times G_m+u(l-m+1)\times G_{m-1}+\dots +u(l-1)\times G_1+u(l)\times G_0			
+		\end{cases}
+	\end{equation}
+	\item 多项式描述法
+	生成多项式使用 K-1 阶的多项式描述编码器的移位寄存器和模二加法器的连接状态。每个模二
+	加法器的连接可表示成一个多项式。多项式的次数输入的阶次为 0，其余按寄存器数的移位次数依
+	次递增。
+	\begin{equation}
+		u=\left \{ u(0),u(1),\dots,u(l),\dots,u(m) \right \} \Longrightarrow u(x)=u(0)+u(1)x+\dots+u(m)x^m+\dots+u(l)x^l+\dots
+	\end{equation}
+	\begin{equation}
+	v=\left \{v(0),v(1),\dots,v(l),\dots,v(m) \right \} \Longrightarrow v(x)=v(0)+v(1)x+\dots+v(m)x^m+\dots+v(l)x^l+\dots
+	\end{equation}
+由$v(x)=u(x)G(x)$得生成多项式：$G(x)=g_{(i,j)}(x)_{k\times n}$
+	\item 状态转移图描述法
+	
+	状态图是关于系统状态变化的描述，它将由系统的输入，根据当前的系统状态，影响系统的输
+	出。卷积码编码器存储的 L-1 段消息，既要因新的消息输入而改变，又要影响当前的编码输出，把
+	卷积码编码器的移位寄存器中任一时刻所存储的信息称为卷积码编码器的一个状态。
+	\item 树图描述法
+	\item 网格图描述法
+\end{itemize}
+
+卷积码生成矩阵构成规律：
+
+(1)矩阵中每一行分组数即码组数取决于记忆单元数，即移位器级数+1；
+
+(2)矩阵中并行的行数取决于并行输入的位（端）数；
+
+(3)矩阵中的总行数取决于输入信息序列的长度；
+
+(4)每一码组中的码元数取决于并行输出位（端）数。
+
+\subsection{\textbf{表示方法}}
+可以有很多不同的方式来表示卷积码的过程。但我认为以下的\textbf{前三种}方法是编码/解码过程中最常用的表示方法。
+
+
+\begin{enumerate}[itemindent=2em,label=(\arabic*)]	
+	\item 移位寄存器
+ 
+移位寄存器表示是编码器物理实现的最接近形式，如果您是硬件(或 FPGA)设计人员，这将是最好的表示。但是，如果您必须从绘图中获得输出位流，那么就很难计算出输出位流。只有两位移位寄存器给你非常复杂的解释过程，如下所示。因此，如果移位寄存器的数量很大，你几乎不可能通过绘图来计算出输出位流。
+
+	\item 状态图
+	\item 格子图
+
+ 至少对我来说，与我们上面看到的其他两个表示相比，格状图是最复杂的表示。但是一旦我理解了其中的逻辑，我发现这是一种非常有用的表达方式。
+
+基本上格子图是由矩阵的节点(蓝色填充圆如下所示)。每个节点表示状态图中的每个状态。节点的每一列表示某一时刻的所有可能状态。例如，第一列(最左边的列表示状态机初始状态(t = 0)处的所有可能状态。第二列表示 t = 1时所有可能的状态。第三列表示 t = 2时的所有可能状态，以此类推。
+
+每个节点可以有两个可能的路径来移动到下一个状态。一条路径是输入位为0时的转换路径，另一条路径是输入位为1时的转换路径。输入 bit = 0时的路径用红线标记，输入 bit = 1时的路径用蓝线标记。
+
+如果状态机以“00”开始，则所有可能的状态转换都可以表示为如下所示。跟随每个绿色箭头(虚线)并尝试将状态机和网格图联系起来。
+
+        \item 输入输出表表示
+\end{enumerate}
+
+\textbf{1.移位寄存器}
+
+具体的过程如下图\textcolor[RGB]{0,0,255}{\ref{fig:卷积码的移位寄存器表示}}所示：
+
+        \begin{figure}[!ht]
+        \centering         \includegraphics[height=0.6\textwidth]{figure/CC.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{卷积码的移位寄存器表示}
+          \label{fig:卷积码的移位寄存器表示}
+        \end{figure}
+
+\textbf{2.状态图}
+
+具体的过程如下图\textcolor[RGB]{0,0,255}{\ref{fig:卷积码的状态图表示}}所示：
+
+        \begin{figure}[!ht]
+        \centering         \includegraphics[height=0.6\textwidth]{figure/STR.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{卷积码的状态图表示}
+          \label{fig:卷积码的状态图表示}
+        \end{figure}
+
+
+\textbf{3.格子图}
+
+具体的过程如下图\textcolor[RGB]{0,0,255}{\ref{fig:卷积码的格子图表示}}所示：
+
+        \begin{figure}[!ht]
+        \centering         \includegraphics[height=0.45\textwidth]{figure/TR.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{卷积码的格子图表示}
+          \label{fig:卷积码的格子图表示}
+        \end{figure}
+
+\textbf{4.输入输出表表示}
+
+具体的过程如下图\textcolor[RGB]{0,0,255}{\ref{fig:卷积码的输入输出表表示}}所示：
+
+        \begin{figure}[!ht]
+        \centering         \includegraphics[height=0.45\textwidth]{figure/IS.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{卷积码的输入输出表表示}
+          \label{fig:卷积码的输入输出表表示}
+        \end{figure}
+
+\textbf{5.举例理解}
+
+下面举例进行编码的理解。当我们有输入位流’11010’进入编码器。输出位流变成’1101010010’。这个编码过程如下所示。这是最简单的编码器(只有两个移位寄存器)的网格图的最简单的例子之一。
+
+
+    \begin{figure}[!ht]
+        \centering         \includegraphics[height=0.8\textwidth]{figure/Encode_TrellisDiagram_03.png}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{卷积码的状态图表示示例}
+          \label{fig:卷积码的状态图表示示例}
+        \end{figure}
+
+这个例子假设状态以"a = 00"开始。
+
+\textbf{第一步}:
+
+目前状况: a = 00；编码规则: 0—— > 00,1—— > 11；状态输入: 1(1位)；输出位(根据编码规则) : 11(2位)；输出状态: b = 10
+
+\textbf{第二步}:
+
+当前状态: b = 10(上一步的结果)；编码规则: 0—— > 10,1—— > 01；状态输入: 1(1位)；输出(根据编码规则) : 01(2位)；产出状况: d = 11
+
+\textbf{第三步}:
+
+当前状态: d = 11(上一步的结果)；编码规则: 0—— > 01,1—— > 10；状态输入: 0(1位)；输出(根据编码规则) : 01(2位)；输出状态: c = 01
+
+\textbf{第四步}:
+
+当前状态: c = 01(上一步的结果)；编码规则: 0—— > 11,1—— > 00；状态输入: 1(1位)；输出(根据编码规则) : 00(2位)；输出状态: b = 10
+
+\textbf{第五步}:
+
+当前状态: c = 10(上一步的结果)；编码规则: 0—— > 10,1—— > 01；状态输入: 1(1位)；输出(根据编码规则) : 01(2位)；产出状态: d = 01；辅助位: 只需连接所有步骤的输出位 = 1101010001
+
+
+\subsection{\textbf{MATLAB实例}}
+
+Input：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M5.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M6.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+下面举出另一个例子。
+
+Input：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M7.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output：
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M8.m}%将待插入的xx.m文件放到正在编写的文件夹中、
+
+分析：
+
+1）对于代码中的以下部分的理解：
+
+trellis = struct('numInputSymbols',2,... \textcolor{green}{1Symbol代表2Bit二进制序列}
+
+'numOutputSymbols',4,... \textcolor{green}{1Symbol输入，2Symbol输出代表4Bit二进制序列}
+
+'numStates',4,... \textcolor{green}{因为有两个状态转移寄存器，所以总共有四种状态}
+
+'nextStates',[0 2;0 2;1 3;1 3],... \textcolor{green}{text1Symbol代表2Bit二进制序列}
+
+'outputs',[0 3;3 0;2 1;1 2]); \textcolor{green}{1Symbol代表2Bit二进制序列}
+
+2）以上面代码中的第二个例子为例，输入的比特序列为：10110
+根据(2,1,3)卷积码的状态转移图，如图\textcolor[RGB]{0,0,255}{\ref{fig:(2,1,3)卷积码的状态转移图}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[height=0.35\textwidth]{figure/extend7.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{(2,1,3)卷积码的状态转移图}
+	\label{fig:(2,1,3)卷积码的状态转移图}
+\end{figure}
+初始状态为00，输入为1时，输出为11，进入下一个状态10；进而输入0，输出10，进入下一个状态
+01；进而输入1，输出00，进入下一个状态10；进而输入1，输出为01，进入下一个状态11；进而输
+入0，输出01，进入下一个状态01；至此，编码结束。所以，最终编码结果为1110000101。与
+MATLAB编码结果相比，是一致的。
+
+\chapter{\textbf{解码}}
+
+\section{\textbf{最佳硬解码（Optimum hard decoding）}}
+
+框图和具体的含义如下图\textcolor[RGB]{0,0,255}{\ref{fig:最佳硬解码的框图表示}}所示：
+
+    \begin{figure}[!ht]
+    \centering         
+        \includegraphics[height=0.35\textwidth]{figure/OHD.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{最佳硬解码的框图表示}
+          \label{fig:最佳硬解码的框图表示}
+        \end{figure}
+
+\subsection{\textbf{维特比算法}}
+
+利用\textbf{维特比算法}进行最优解码——CC编码的过程等价于沿着格状过渡图找到一条路径。例如CC编码器（1 1 0）。码字的输入：（11 01 01），解码：找到与接收码字的汉明距离最小的路径。在每个过渡中，对于每个结束状态，找到最小化累积汉明距离的分支（生存分支）
+
+一个维特比算法的示例如下图\textcolor[RGB]{0,0,255}{\ref{fig:维特比算法的示例}}所示：
+
+    \begin{figure}[!ht]
+    \centering         
+        \includegraphics[height=0.5\textwidth]{figure/VTB.pdf}
+        \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+        \caption{维特比算法的示例}
+          \label{fig:维特比算法的示例}
+        \end{figure}
+
+由上图\textcolor[RGB]{0,0,255}{\ref{fig:维特比算法的示例}}可以得到相应的生存路径，则Output of decoder: 1 1 0 0
+
+\subsection{\textbf{译码原理}}
+
+本质上是按最大似然译码准则进行译码。第i 条编码路径上的第 j 个分支的分支度量值：
+\begin{equation}
+	\mu _{j}^{(i)} =logP[r_j\mid C _{j}^{(i)}]
+\end{equation}
+第i 条路径当前的累积度量值:
+\begin{equation}
+	CM^{(i)} =\sum_{j=1}^{l}\mu _{j}^{(i)} 
+\end{equation}
+维特比译码：在任意时刻，对连接至某一状态的多条编码路径，
+只保留其中一条具有最大累积度量值的幸存路径$max{CM^{(1)},CM^{(2)},\dots}$
+
+\section{\textbf{硬判决，采用最小距离译码}}
+
+分支度量值为：
+\begin{equation}
+	\mu _{j}^{(i)} =D(r_j,C _{j}^{(i)})
+\end{equation}
+累积度量值为同上，幸存路径对应累积度量值最小的路径$min{CM^{(1)},CM^{(2)},\dots}$。
+
+(2, 1, 3) 码硬判决维特比译码过程 r =10 00 01 00 00 00 00 00 如下图\textcolor[RGB]{0,0,255}{\ref{fig:硬判决维特比译码过程2}},\textcolor[RGB]{0,0,255}{\ref{fig:硬判决维特比译码过程2}},\textcolor[RGB]{0,0,255}{\ref{fig:硬判决维特比译码过程3}}所示：
+
+\begin{figure}[!ht]
+	\centering         
+	\includegraphics[height=0.5\textwidth]{figure/extend8.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{硬判决维特比译码过程1}
+	\label{fig:硬判决维特比译码过程1}
+\end{figure}
+    \begin{figure}[!ht]
+	\centering         
+	\includegraphics[height=0.5\textwidth]{figure/extend9.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{硬判决维特比译码过程2}
+	\label{fig:硬判决维特比译码过程2}
+\end{figure}
+    \begin{figure}[!ht]
+	\centering         
+	\includegraphics[height=0.5\textwidth]{figure/extend10.pdf}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{硬判决维特比译码过程3}
+	\label{fig:硬判决维特比译码过程3}
+\end{figure}
+
+\section{\textbf{软判决，采用最大似然译码}}
+
+假设编码序列用二元相干PSK传输：
+
+\begin{equation}
+r_{jh}=\sqrt{\varepsilon _c} (2c_{jh}-1)n_{jh}
+\end{equation}
+
+假设信道为AWGN信道：
+
+\begin{equation}
+p(c_{jh}\mid r_{jh}^{(i)}  ) =\frac{1}{\sqrt{2\pi }\sigma  } exp{ \left \{ -\frac{[r_{jh}-\sqrt{\varepsilon _c} (2 c_{jh}^{(i)}-1)]^2}{2\sigma^2}  \right \} }
+\end{equation}
+
+分支度量值：
+
+\begin{equation}
+u_{j}^{(i)}=\sum_{h=1}^{n} r_{jh}(2c_{jh}^{(i)}-1)
+\end{equation}
+
+累积度量值:
+
+\begin{equation}
+CM^{(i)}  =\sum_{j=1}^{m} \sum_{h=1}^{n} r_{jh}(2c_{jh}^{(i)}-1) 
+\end{equation}
+
+\section{\textbf{译码示例}}
+
+假设译码没有错误，这是为了基本的解码原则。除非不能保证接收到的数据中没有错误，否则这种方法(确定性解码)将无法工作。当然，在真正的交流中，我们不能保证没有错误。实际上，如果我们能保证没有错误，我们根本不需要这种编码/解码过程。
+
+假设我们接收到一个位流“1101010001”，并希望对其进行解码以获取原始数据(编码前的数据)。假设我们已经使用了2位编码器，我们将接收到的位流分成多组2位。那么我们有1101010001。现在要做的就是回溯网格图，计算出输入位流，这将产生1101010001。
+
+具体过程如下图\textcolor[RGB]{0,0,255}{\ref{fig:Step1的图}},\textcolor[RGB]{0,0,255}{\ref{fig:Step2的图}},\textcolor[RGB]{0,0,255}{\ref{fig:Step3的图}},\textcolor[RGB]{0,0,255}{\ref{fig:Step4的图}},\textcolor[RGB]{0,0,255}{\ref{fig:Step5的图}}所示（具体图像见下一页）：
+
+\begin{figure}[ht]
+  \centering  \includegraphics[height=0.45\textwidth]{figure/Encode_Convolutional_Decoding_01.png}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{Step1的图}
+  \label{fig:Step1的图}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering  \includegraphics[height=0.45\textwidth]{figure/Encode_Convolutional_Decoding_02.png}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+   \caption{Step2的图}
+  \label{fig:Step2的图}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering  \includegraphics[height=0.45\textwidth]{figure/Encode_Convolutional_Decoding_03.png}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+   \caption{Step3的图}
+  \label{fig:Step3的图}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering  \includegraphics[height=0.45\textwidth]{figure/Encode_Convolutional_Decoding_04.png}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+    \caption{Step4的图}
+  \label{fig:Step4的图}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering  \includegraphics[height=0.45\textwidth]{figure/Encode_Convolutional_Decoding_05.png}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+    \caption{Step5的图}
+  \label{fig:Step5的图}
+\end{figure}
+
+\chapter{\textbf{信道建模}}
+
+\section{\textbf{信道容量}}
+
+对于设计通信系统的工程师来说，最重要的目标之一就是以尽可能低的资源分配(如频谱分配)来获得最高的数据传输率。然而无论使用多么好的技术，都会有一些物理限制。因此需要探索的问题是“我们如何计算出在给定条件下可实现的数据吞吐量的物理极限?”。
+
+\textbf{香农定律}(或香农-哈特利方程)是回答这个问题的方程(理论)。公式如下：
+\begin{equation}
+	C=B\cdot \log_{2}{(1+\frac{S}{N} )} 
+\end{equation}
+分析公式的含义：可达到的最大容量(最大吞吐量)取决于通信信道的带宽(B)和信噪比、信号功率和噪声功率容量与信道带宽成正比。这意味着理论上如果能够无限地增加带宽，就可以无限地增加容量。但实际在增加带宽方面有很多实际问题和困难。
+
+在给定的带宽下，最大容量随着信噪比(SNR)的增加而增加。但是由于信噪比为 log ()函数，因此信噪比的增加速率随信噪比的增加而减小。这意味着在相对较低的信噪比下，信噪比的提高会产生很大的影响，但在很好的信噪比下，较好的信噪比对提高系统容量的作用不大。
+
+如果我们假设信噪比保持不变，最大容量随着信道带宽的增加而增加。
+如果我们假设带宽是固定的，噪声水平保持不变，最大容量随着信号功率的增加而增加。
+如果我们假设带宽是固定的，信号功率保持不变，最大容量随着噪声水平的降低而增加。
+(这是不现实的)如果噪音水平为零，我们可以实现无限容量(这是可能的，只有在数学意义上。它在现实中不可能实现，因为在现实中不可能实现零噪声)。
+
+在 MIMO 的情况下，我们可以将方程展开如下。解释很简单。信道容量与 MIMO 信道数量成正比，这意味着我们可以通过无限增加 MIMO 流(层)的数量来无限增加信道容量。但实际上，增加 MIMO 流的数量将越来越困难。公式如下：
+\begin{equation}
+		C=M \cdot B \cdot \log_{2}{(1+\frac{S}{N} )} 
+\end{equation}
+
+\section{\textbf{信道估计}}
+
+在所有的通信中，信号通过一个媒介(称为信道) ，当信号通过信道时，信号变得失真或者各种噪声被添加到信号中。要在不产生大量误差的情况下对接收信号进行正确的解码，就必须消除接收信号中信道产生的失真和噪声。要做到这一点，第一步是找出信号经过的通道的特征。描述信道的技术/过程称为“\textbf{信道估计}”。
+
+信道估计的方法有很多种，但是基本概念是相似的。
+
+i)建立数学模型，使用“信道”矩阵关联“发送信号”和“接收信号”。
+
+ii)发送已知信号(我们通常称为“参考信号” 或“导频信号”) ，并检测接收到的信号。
+
+通过对发送信号和接收信号的比较，可以求出信道矩阵的各个元素。接下来我将重点讨论一下在SISO和MIMO中的信道估计及其基本算法。
+
+\textbf{1.SISO的信道估计}
+
+对于 LTE SISO 的情况，参考信号只嵌入到一个天线端口(端口0)。下图\textcolor[RGB]{0,0,255}{\ref{fig:LTE SISO示意图}}中的垂直线表示频率域，用 f1，f2，f3... fn 对每个参考信号进行索引。每个参考符号可以是一个复数(I/Q 数据)。左侧(传输端)的每个复数(参考符号)被修改(扭曲)为右侧(接收符号)的每个对应符号。信道估计是在左边的复数数组和右边的复数数组之间寻找相关性的过程。
+
+\begin{figure}[ht]
+	\centering  \includegraphics[height=0.37\textwidth]{figure/Communication_ChannelEstimation_LTE_SISO_01.png}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{LTE SISO示意图}
+	\label{fig:LTE SISO示意图}
+\end{figure}
+
+由于这只是一个天线，每个发送的参考信号和接收的参考信号的系统模型可以表示如下。Y ()表示接收的参考信号数组，x ()表示发送的参考信号数组() ，h ()表示信道系数数组。F1，f2，... 只是整数索引。
+\begin{equation}
+	\left\{\begin{matrix}y(f_1)=h(f_1)\cdot x(f_1)
+		\\y(f_2)=h(f_2)\cdot x(f_2)
+		\\y(f_3)=h(f_3)\cdot x(f_3)
+		\\y(f_4)=h(f_4)\cdot x(f_4)
+		
+	\end{matrix}\right.
+\end{equation}
+已知 给定的x ()和 y ()是什么，因为它是从接收者那里测量/检测到的。有了这些，我们可以很容易地计算系数数组，如下所示。
+\begin{equation}
+	\left\{\begin{matrix}h(f_1)=y(f_1)\cdot x^H(f_1)
+		\\h(f_2)=y(f_2)\cdot x^H(f_2)
+		\\h(f_3)=y(f_3)\cdot x^H(f_3)
+		\\h(f_4)=y(f_4)\cdot x^H(f_4)
+		
+	\end{matrix}\right.
+\end{equation}
+得到了参考信号所在位置的所有通道系数之后，为了得到在所有位置的信道系数（包括那些没有参考信号的点），需要计算出那些没有参考信号的位置的信道系数。最常用的方法是\textbf{插入测量的系数数组}。对于 srsLTE，它首先进行平均，然后在平均信道系数上进行插值。
+\begin{equation}
+	\bar{h} =filter(h\left [  \right ] ),\widetilde{h} =interpolat \quad e(\bar{h} )
+\end{equation}
+下一步是估计\textbf{噪声的性质}。理论上，噪声可以计算如下:
+\begin{equation}
+	\left\{\begin{matrix}n(f_1)=y(f_1)-\bar{h} (f_1)\cdot x(f_1)
+		\\n(f_2)=y(f_2)-\bar{h} (f_2)\cdot x(f_2)
+		\\n(f_3)=y(f_3)-\bar{h} (f_3)\cdot x(f_3)
+		\\n(f_4)=y(f_4)-\bar{h} (f_4)\cdot x(f_4)
+		
+	\end{matrix}\right.
+\end{equation}
+由于我们需要的是噪声的统计特性，而不是精确的噪音值。我们可以估计噪声只使用测量通道系数和平均通道如下所示(实际上精确的噪声值没有太大的意义，因为噪声值保持变化，使用这些特定的噪声值是没有用的)。在 srsLTE 中，方法如下：
+\begin{equation}
+	\left\{\begin{matrix}n(f_1)=h(f_1)-\bar{h} (f_1)
+		\\n(f_2)=h(f_2)-\bar{h} (f_2)
+		\\n(f_3)=h(f_3)-\bar{h} (f_3)
+		\\n(f_4)=h(f_4)-\bar{h} (f_4)
+		
+	\end{matrix}\right.
+\end{equation}
+
+\textbf{2. 2 x 2 MIMO的信道估计}
+
+假设我们有一个如下图\textcolor[RGB]{0,0,255}{\ref{fig:2 x 2 MIMO系统示意图}}所示的通信系统。x(t)表示发送信号，y (t)表示接收信号。当 x (t)被传送到空气(通道) ，它得到扭曲，得到各种各样的噪声，并可能相互干扰。所以接收到的信号 y (t)不能与发送的信号 x (t)相同。
+
+
+\begin{figure}[ht]
+	\centering  
+	\includegraphics[height=0.37\textwidth]{figure/Communication_ChannelEstimation_Concept_01.png}
+	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{2 x 2 MIMO系统示意图}
+	\label{fig:2 x 2 MIMO系统示意图}
+\end{figure}
+发射信号、接收信号和信道矩阵之间的这种关系可以用数学形式建模，如下所示。
+\begin{equation}
+	\begin{bmatrix}y_1
+		\\y_2
+		
+	\end{bmatrix}=\begin{bmatrix}h_{11}
+		& h_{12}\\
+		h_{21} & h_{22}
+	\end{bmatrix}\begin{bmatrix}x_1
+		\\x_2
+		
+	\end{bmatrix}+\begin{bmatrix}n_1
+		\\n_2
+		
+	\end{bmatrix}
+\end{equation}
+
+以 LTE 为例，对于 LTE 中的2x2 MIMO，每个子帧对于每个天线都有不同的参考信号位置。天线0的子帧发送分配给天线0的参考信号，而不在分配给天线1的参考信号处发送任何信号。天线1的子帧发送分配给天线1的参考信号，而不发送分配给天线0的参考信号处的任何信号。因此，如果解码在两个接收天线的资源元素分配参考信号天线0，可以估计 h11，h12。(假设没有噪音的简单性)。如果在两个接收天线上解码为天线1的参考信号分配的资源元素，可以估计 h21，h22。(假设没有噪音的简单性)。
+
+假设信道无噪声的前提下，估计通道系数，如下所示：
+\begin{equation}
+		\begin{bmatrix}y_1
+		\\y_2
+		
+	\end{bmatrix}=\begin{bmatrix}h_{11}
+		& h_{12}\\
+		h_{21} & h_{22}
+	\end{bmatrix}\begin{bmatrix}x_1
+		\\x_2
+		
+	\end{bmatrix}
+\end{equation}
+
+在 LTE 的具体应用中，我们在一个 OFDM 符号中有多个测量点(多个参考信号)。这些测量点在频域上表示。因此，让我们重写\textbf{信道矩阵}如下，以指出每个信道矩阵的测量点。
+\begin{equation}
+	H(f)=\begin{bmatrix}h(f)_{11}
+		& h(f)_{12}\\
+		h(f)_{21} & h(f)_{22}
+	\end{bmatrix}
+\end{equation}
+
+假设已经测量了一整个 OFDM 符号的 H 矩阵，就会得到多个 H 矩阵，每个 H 矩阵表示一个特定频率的 H 矩阵。应用\textbf{后处理算法}时，该算法需要分别应用于这些组中的每一个。因此，为了简单起见，我将 H 矩阵的数组重新排列为多个独立数组(本例中为4个数组) ，如下所示。
+\begin{equation}
+	\left\{\begin{matrix}H(f)_{11}={h(f_0)_{11},h(f_1)_{11},\dots ,h(f_{n-1})_{11}} \\
+		H(f)_{12}={h(f_0)_{12},h(f_1)_{12},\dots ,h(f_{n-1})_{12}}
+		\\H(f)_{21}={h(f_0)_{21},h(f_1)_{21},\dots ,h(f_{n-1})_{21}}
+		\\H(f)_{22}={h(f_0)_{22},h(f_1)_{22},\dots ,h(f_{n-1})_{22}}
+		
+	\end{matrix}\right.
+\end{equation}
+
+对于每一个数据(每个频率点的通道系数数组)使用 IFFT，这意味着数据被转换成一个时域，产生一个时域数据数组。实际上，这是特定通道路径的脉冲响应。然后我们对这个时间域数据应用一个特定的过滤(或窗口)。在这个示例中，将某个点的数据替换为零，应用一个更复杂的过滤器或窗口，而不是这种简单的归零。然后，通过将滤波后的信道脉冲数据转换回频域，得到滤波后的信道系数，并将该值作为“\textbf{估计信道系数}”用于解码其他接收信号(即解码非参考数据)。通过对所有四个数组进行相同的处理，可以得到“估计通道系数数组”的四个数组：
+\begin{equation}
+	\left\{\begin{matrix}\hat{H} (f)_{11}={\hat{h}(f_0)_{11},\hat{h}(f_1)_{11},\dots ,\hat{h}(f_{n-1})_{11}} \\
+		\hat{H}(f)_{12}={\hat{h}(f_0)_{12},\hat{h}(f_1)_{12},\dots ,\hat{h}(f_{n-1})_{12}}
+		\\\hat{H}(f)_{21}={\hat{h}(f_0)_{21},\hat{h}(f_1)_{21},\dots ,\hat{h}(f_{n-1})_{21}}
+		\\\hat{H}(f)_{22}={\hat{h}(f_0)_{22},\hat{h}(f_1)_{22},\dots ,\hat{h}(f_{n-1})_{22}}
+		
+	\end{matrix}\right.
+\end{equation}
+
+从这四个数组中，按照以下方式即可重建估计的信道矩阵数组,以此类推即可。
+\begin{equation}
+	\hat{H}(f_0)=\begin{bmatrix}\hat{h}(f_0)_{11}
+		& \hat{h}(f_0)_{12}\\
+		\hat{h}(f_0)_{21} & \hat{h}(f_0)_{22}
+	\end{bmatrix}
+\end{equation}
+
+\section{\textbf{QPSK调制器}}
+
+Matlab 通信对象具有多种调制功能，QPSK 调制器就是其中之一。但是 QPSK 调制器本身并不直接生成 I/Q 数据。必须使用 step ()函数来生成 I/Q 数据。
+
+comm.QPSKModulator() 函数可选择对输入的比特进行 QPSK 调制，
+需要注意此处只是先对调制器进行配置, ’BitInput’代表输入调制器的是比
+特序列。此外，还可对 QPSK 的相位作调整。
+
+Input代码如下所示：
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{QPSKModulator.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+结果如下所示：
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.45\textwidth]{figure/fig7.pdf}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+    \caption{QPSK调制器的星座图}
+  \label{fig:QPSK调制器的星座图}
+\end{figure}
+
+即output：
+
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{M9.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.35\textwidth]{figure/fig7命令行.pdf}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{QPSK调制器的输出}
+  \label{fig:QPSK调制器的输出}
+\end{figure}
+
+
+\section{\textbf{瑞利信道(rayleighchan)}}
+
+\subsection{\textbf{三种信道模型的基本概念}}
+
+1. 没有直射路径信号到达接收端的，就是\textbf{瑞利信道}；主要用于描述多径信道和多普勒频移现象。
+信号通过无线信道之后，其信号的幅度是随机的，即“衰落”，并且其包络服从瑞利分布，这样的信道叫做“瑞利信道”。
+
+\textbf{适用的条件}:
+
+\begin{itemize}
+	\item 瑞利信道只适用于从发射机到接收机不存在直射信号的情况，也就是说是经过发射、折射或者衍射到达接收机的;
+	\item 这一信道模型能够描述电离层和对流层发射的短波信道，以及建筑物密集的城市环境;
+	\item 发射机和接收机存在直射信道时用莱斯衰落信道来描述；
+	\item 瑞利衰落属于小尺度的衰落效应，它总是叠加于如阴影、衰减等大尺度衰落效应上。
+\end{itemize}
+
+\textbf{瑞利分布}:当一个随机二维向量的两个分量呈独立的、有着相同的方差的正态分布时，这个向量的模呈瑞利分布。瑞利分布的概率密度函数为：
+\begin{equation}
+	f(x;\sigma )=\frac{x}{\sigma ^2} e^{{\frac{-x^2}{2\sigma ^2} }}
+\end{equation}
+
+\textbf{多普勒频移}:信道衰落的快慢与发射端和接收端的相对运动速度的大小有关，相对运动导致的是接收信号的多普勒频移。在考虑信道模型的时候一定要考虑发送方和接受方的相对速度。
+
+\textbf{幅度穿越率}（LCR，levelcrossing rate）:对衰落快慢的一种度量。LCR 给出衰落信号的幅度以怎样的频率穿越某一门限，通常按照正向穿越方向进行计算。瑞利衰落的LCR为
+\begin{equation}
+	LSR=\sqrt{2\pi } \rho e^{-\rho ^2}
+\end{equation}
+其中是最大多普勒频偏，为对信号的均方根进行归一化的信号门限值：
+\begin{equation}
+	\rho =\frac{R_{thresh}}{R_{rms}} 
+\end{equation}
+
+在无线通信信道环境中，电磁波经过反射折射散射等多条路径传播到达接收机后，总信号的强度服从瑞利分布。同时由于接收机的移动及其他原因，信号强度和相位等特性又在起伏变化，故称为\textbf{瑞利衰落}。
+
+
+\subsection{\textbf{衰落}}
+
+如果收到的信号中除了经反射折射散射等来的信号外，还有从发射机直接到达接收机（如从卫星直接到达地面接收机）的信号，那么总信号的强度服从分布莱斯，故称为\textbf{莱斯衰落}。
+
+一般来说，多路信号到达接收机的时间有先有后，即有相对时（间）延（迟）。如果这些相对时延远小于一个符号的时间，则可以认为多路信号几乎是同时到达接收机的。这种情况下多径不会造成符号间的干扰。这种衰落称为\textbf{平坦衰落}，因为这种信道的频率响应在所用的频段内是平坦的。
+
+相反地，如果多路信号的相对时延与一个符号的时间相比不可忽略，那么当多路信号迭加时，不同时间的符号就会重叠在一起，造成符号间的干扰。这种衰落称为\textbf{频率选择性衰落}，因为这种信道的频率响应在所用的频段内是不平坦的。
+
+至于快衰落和慢衰落，通常指的是信号相对于一个符号时间而言的变化的快慢。粗略地说，如果在一个符号的时间里，变化不大，则认为是\textbf{慢衰落}。反之， 如果在一个符号的时间里，有明显变化，则认为是\textbf{快衰落}。 理论上对何为快何为慢有严格的数学定义。
+
+\textbf{三类不同层次的损耗}：
+
+1.路径传播损耗
+
+ 一般称为衰耗，指电波在空间传播所产生的损耗。它反映出传播在宏观大范围（千米量级）的空间距离上的接收信号电平平均值的变化趋势。路径损耗在有线通信中也存在。
+ 
+2.慢衰落损耗   
+
+它主要是指电磁波在传播路径上受到建筑物等的阻挡产生的阴影效应而产生的损耗，它反映了在中等范围内（数百波长量级）的接收信号电平平均值起伏变化的趋势。 这类损耗一般为无线传播所特有的。它服从对数正态分布，其变化率比传送信息率慢，故称为慢衰落。
+
+3.快衰落  
+
+它反映微观小范围（数十波长以下量级）接收电平平均值的起伏变化趋势。它一般服从瑞利、莱斯、纳卡伽米分布，其变化速率比慢衰落快，故称快衰落。仔细划分这一快衰落又可分为：空间选择性快衰落、频率选择性快衰落与时间选择性快衰落。
+
+（1）空中选择性衰落
+
+是指在不同的地点与空间位置衰落特性不一样。它是由于开放型的时变信道使天线的点波束产生了扩散而引起了空间选择性衰落。它通常由被称为平坦瑞利衰落。这里的平坦特性是指在时域、频域中不存在选择性衰落。最有效的克服手段是空间分集和其他空域处理方法。
+
+（2）频率选择性衰落
+
+是指在不同的频段上衰落特性不一样。它是信道在时域的时延扩散而引起了在频域的选择性衰落。最有效的克服方法有自适应均衡、OFDM及CDMA系统中的RAKE接收等。
+
+（3）时间选择性衰落  
+
+是指在不同的时间衰落特性不一样。由于用户的高速移动在频域引起了多普勒频移，在相应的时域上其波形产生了时间选择性衰落。最有效的克服方法是采用信道交织编码技术。即将由于时间选择性衰落带来的大突发性差错信道改造成为近似性独立差错的AWGN信道。
+
+
+\subsection{\textbf{MATLAB仿真}}
+
+本例中的关键函数是“ rayleighchan ()”函数。这个函数本身不为通道生成 IQ 数据。必须使用‘ filter ()’函数并将输入数据和通道对象传递给它，以生成褪色的 I/Q 数据。这个示例很简单，但是它展示了从数据生成到创建消失的 I/Q 数据的几乎整个过程。
+
+下面是必须知道的两个函数:
+
+\begin{itemize}
+    \item Reyleighchan (采样时间,多普勒频段,[矢量表示推杆每个点击的相位角],[矢量表示衰减器每次点击的相位增益])
+    \item Filter (表示通道的变量，表示 I/Q 数据列表的向量)
+\end{itemize}
+
+matlab的rayleighchan函数是一个生成多径信道的函数，信道的每一径的衰落都独立的服从Rayleigh分布，相关参数如下所示：
+
+chan = rayleighchan(Ts,fd,tau,pdb)
+
+Ts：采样时间，如果考虑基带信号，这个和接收机要处理的数据速率是一样的，要考虑过采样的影响
+
+fd：就是Doppler频偏，以Hz为单位，与速率的换算关系为v×fc/c，fc是载频
+
+tau：输入的信道参数，一个向量，包含了各径的延时，以s为单位
+
+pdb：输入的信道参数，一个向量，包含了各径的功率（当然是均值啦，实际产生的能量都是以此为均值的随机量），以dB为单位
+
+Input:
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{rayleighchan8.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+结果如下图\textcolor[RGB]{0,0,255}{\ref{fig:瑞利信道的输出}}所示：
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.7\textwidth]{figure/fig8.pdf}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{瑞利信道的输出}
+  \label{fig:瑞利信道的输出}
+\end{figure}
+
+Output:
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{A1.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+\section{\textbf{莱斯信道}(ricianchan)}
+
+\subsection{\textbf{基本概念}}
+
+1.概念
+
+如果收到的信号中除了经反射折射散射等来的信号外， 还有从发射机直接到达接收机 （如从卫星直接到达地面接收机）的信号，那么总信号的强度服从分布莱斯， 故称为\textbf{莱斯衰落}。
+
+莱斯信道是当移动台与基站间存在直射波信号时，即有一条主路径，通过主路径传输过来被接收的信号为一个稳定幅度$A_k$和相 位$φ_k$，其余多径传输过来的信号仍如“瑞利衰落概率模型”所述。
+
+2.莱斯分布
+
+莱斯分布（Ricedistribution或Rician distribution）是一种连续概率分布，其概率密度函数为：​
+\begin{equation}
+	f(x\mid v,\sigma )=\frac{x}{\sigma ^2} exp({\frac{-(x^2+v^2)}{2\sigma ^2} })I_0(\frac{xv}{\sigma ^2} )
+\end{equation}
+
+其中$I_0$是修正的第一类零阶贝塞尔函数（Bessel function）。当时，莱斯分布退化为瑞利分布。
+
+\subsection{\textbf{MATLAB仿真}}
+
+本例中的关键函数是“ ricianchan ()”函数。这个函数本身不为通道生成 IQ 数据。必须使用‘ filter ()’函数并将输入数据和通道对象传递给它，以生成褪色的 I/Q 数据。这个示例很简单，但是它展示了从数据生成到创建消失的 I/Q 数据的几乎整个过程。
+
+下面是必须知道的两个函数:
+
+\begin{itemize}
+    \item ricianchan(采样时间,多普勒频段,k)
+    \item Filter (表示通道的变量，表示 I/Q 数据列表的向量)
+\end{itemize}
+
+Input:
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{ricianchan8.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+Output:
+
+\begin{figure}[ht]
+  \centering 
+  \includegraphics[height=0.7\textwidth]{figure/fig9.pdf}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{莱斯信道的输出}
+  \label{fig:莱斯信道的输出}
+\end{figure}
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{A2.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+3.高斯信道(AWGN)主要是加性高斯白噪声，用于描述恒参信道，例如卫星通信，光纤信道，同轴电缆等等.
+
+\chapter{\textbf{调制解调}}
+
+下面是一个例子，说明了调幅调制和解调的整个过程。在这个示例中，我将展示如何调制和解调声音数据。通过监听和比较输入的原始声音文件和解调的声音文件。下面的一组图中有三列。第一列显示信号和载波数据的时域。但是由于有太多的数据点，你很难看到数据的细节。因此，我只剪切了一小部分数据，并将它们绘制在第二列中，以便您可以看到详细信息。第三列显示第一列所示数据的 fft 结果(频谱)。
+
+轨道 A 显示了原始的非调制数据的图。这是一个波音文件声音数据。
+
+轨道 B 是将用于调制数据的载波信号的图形。这是纯余弦波。
+
+轨道 C 是调制信号的图，它意味着“信号 * 载波”的结果。注意频谱部分。你会看到信号频率随着载波频率的变化而变化。
+
+轨道 D 是解调的第一步的图。这是调制信号再次乘以载波的结果。看看光谱部分。你会注意到，频谱变得几乎与原始信号相同(但不完全相同，主要是因为“载波”)。
+
+轨道 E 是解调的最终输出。这是轨道 D 通过低通滤波器滤波的结果。
+
+如下进行仿真：
+
+Input:
+
+\lstset{language=Matlab}
+\lstset{breaklines}%自动将长的代码行换行排版
+\lstinputlisting{AM.m}%将待插入的xx.m文件放到正在编写的文件夹中
+
+
+Output:如下图\textcolor[RGB]{0,0,255}{\ref{fig:AM调制解调的输出}}所示：
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.8\textwidth]{figure/fig10.pdf}
+  \captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{AM调制解调的输出}
+  \label{fig:AM调制解调的输出}
+\end{figure}
+
+\chapter{\textbf{通信系统设计实操}}
+
+在进行了前面简单或者复杂的通信系统设计之后，我结合自己的课内所学知识，阅读相关的文献，自己设计了一个数字带通传输系统。具体的设计思路和想法如下。
+
+\section{\textbf{基本设计思路}}
+
+简单说下我的思路，因为之前设计过平方根余弦滚降低通滤波器和平方根余弦滚降带通滤波器并且当时设计的码元速率指标（波特率）都是2400BAUD，因此为了达到4800bps的传输速率要求，我决定采用四进制码元进行发送（传输速率Rb=RB*log2（M）=2400x2=4800bps），我实际使用的时候是利用QPSK的方式进行调制与相干解调。
+
+
+说下我的理解，一定要采用4进制及以上的调制方式，因为系统是带通系统且带宽3100HZ，因此根据奈奎斯特准则，这个带通系统的最高波特率只能是3100BAUD，因此选取波特率4800BAUD进行传输是有问题的。关于调制的载波频率，因为恒参有线信道的带宽为300-3400Hz，因此载波选择在1600-2000HZ比较合理，我选取的是1800.
+
+因此我接下来的设计选用QPSK的方式（四进制），选取载波1800HZ。
+
+设计步骤如下：
+
+1.将图片利用MATLAB读入并变为二进制数组
+
+2.开始分帧处理，我这里选择4800bit一帧，也就是一次处理4800个二进制数据，如果图片太大可能会出问题。
+
+3.将4800个二进制数据转化为2400个四进制数据
+
+4.四进制数据进行矢量图映射，说得高级其实很简单，举个例子（这里用两个二进制表示四进制，举的例子是B方式）："11"映射为“1+j“（矢量图第一象限），"01"映射为“-1+j“（矢量图第二象限），"00"映射为“-1-j“（矢量图第三象限），"10"映射为“1-j“（矢量图第四象限）。
+附一张矢量图，如下\textcolor[RGB]{0,0,255}{\ref{fig:四进制数据进行矢量图映射}}所示：
+
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.3\textwidth]{数字基带系统/fig6.png}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{四进制数据的矢量图映射}
+  \label{fig:四进制数据进行矢量图映射}
+\end{figure}
+
+
+5.给上述的映射产生的复信号加上发射滤波器，发射滤波器选择的就是低通平方根余弦滚降滤波器
+
+6.进行调制，将滤波后的复信号实部乘以$cos(w_ct)$,将滤波后的复信号虚部乘以$cos(w_ct)$,$w_c$是我们选择的载波频率，然后再将两路信号相加，得到最终发射机的输出信号，给出框图，如下图\textcolor[RGB]{0,0,255}{\ref{fig:发射机的输出组成框图}}所示：
+
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.3\textwidth]{数字基带系统/fig7.png}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{发射机的输出组成框图}
+  \label{fig:发射机的输出组成框图}
+\end{figure}
+
+
+7.模拟信号噪声，给最终发射机的输出信号附加上高斯白噪声，使最终到达接收机的信号的信噪比为10Db。
+
+8.接收机收到的信号分别过两个平方根余弦滚降带通滤波器，得到两路带通滤波器输出信号，画个图清楚一点。
+其中带通滤波器1是将发射机的低通余弦滚降滤波器乘以$cos(w_ct)$进行频谱搬移得到的，带通滤波器2是将发射机的低通余弦滚降滤波器乘以$sin(w_ct)$ 进行频谱搬移得到的。如下图\textcolor[RGB]{0,0,255}{\ref{fig:接收机的输出组成框图}}所示：
+
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.3\textwidth]{数字基带系统/fig8.png}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{接收机的输出组成框图}
+  \label{fig:接收机的输出组成框图}
+\end{figure}
+
+
+9.先进行载波恢复，然后两路信号分别乘以$cos(w_ct)$与$sin(w_ct)$，详情见上图，相乘之后分别过一个低通滤波器（两个低通一模一样），除去高频分量，这样就可以得到两个信号，分别对应步骤4里面复信号实部与虚部，这样就可以大致得到发送机发送的复信号了。
+
+10.将信号恢复为四进制，恢复的方法很简单，判断两路信号的正负就行，两路信号分别对应复信号的实部与虚部，然后根据一开始的映射关系图就行恢复就行。
+
+
+11.四进制信号重新变为二进制然后存入总数组（这个数组用于存储图片的所有信息，每一帧处理完的信息都放里面），这样一来一帧就处理完了，然后重复步骤3到11，直到信号被完全处理。
+
+12.所有帧处理完了之后我们得到了一个总的二进制数组，它应该包含一张图片的所有信息，我们将这个数组还原为图片即可，当然也可以凭借这个数组计算误码率等等信息。
+
+\section{\textbf{代码实现与结果分析}}
+
+相关的主函数和子函数的代码，见附录1~20，在此不赘述。
+
+简单放一下各步骤产生的结果，如下图\textcolor[RGB]{0,0,255}{\ref{fig:各步骤产生的结果}}所示：
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.6\textwidth]{数字基带系统/fig4.png}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{各步骤产生的结果}
+  \label{fig:各步骤产生的结果}
+\end{figure}
+
+我这里采用的1800HZ的载波就行发送。
+第一张图是接收机接收到的信号的原始频谱，包含发射机信号与信道的高斯白噪声。
+第二张图是被接收机带通滤波器滤波后的信号频谱，可以明显看到白噪声的减少
+第三张图是被带通滤波器滤波后的信号乘以$sin(W_ct)$与$cos(W_ct)$后的信号频谱，可以看到信号的频谱最高峰处变为3600HZ，即两倍的Fc，且存在直流分量。
+第四张图是与正余弦载波相乘之后的信号过低通滤波器后的频谱，可以看到高频分量被滤除，仅剩直流分量剩余。
+
+下图是星座图，反应的是接收到的信号的矢量位置，大部分的点还是挺正常的。如图\textcolor[RGB]{0,0,255}{\ref{fig:星座图}}所示：
+
+\begin{figure}[ht]
+  \centering  
+  \includegraphics[height=0.6\textwidth]{数字基带系统/fig5.png}
+  	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+  \caption{星座图}
+  \label{fig:星座图}
+\end{figure}
+
+下图是应用发送和接收图片进行测试，如下图\textcolor[RGB]{0,0,255}{\ref{fig:3}},\textcolor[RGB]{0,0,255}{\ref{fig:4}}所示：
+
+\begin{figure}[ht]   
+\begin{minipage}[t]{0.5\linewidth} % 如果一行放2个图，用0.5，如果3个图，用0.33  
+ \centering  
+ \includegraphics[height=0.6\textwidth]{数字基带系统/fig4.pdf}
+ 	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+		\caption{发送的图片}   
+		\label{fig:3}    		
+	\end{minipage}% 
+ \begin{minipage}[t]{0.5\linewidth}
+ \centering 
+ \includegraphics[height=0.6\textwidth]{数字基带系统/fig5.pdf}
+ 	\captionsetup{font={small,bf,stretch=1.25},justification=raggedright}
+	\caption{接收的图片}   
+	\label{fig:4}   		
+	\end{minipage}
+ \end{figure} 
+ 
+\chapter{\textbf{总结-实验心得}}
+
+    本次仿真实验我是依据老师提供的网站进行自主探索并完成的，其实这个通信系统搭建的过程中整体结构是很清晰的，且各个模块之间的关系和之前完成的通信原理实验也很相似，因此我很快的就完成了对应的任务。当完成这个极其理想且简单的通信系统之后，我继续向后探索，向纵深和复杂进军。如果是要复杂，那其实是没有上限的，因为在实际的生产生活中，通信系统所处的环境是极其复杂的，并不是我们想象的那么简单，因此我继续完成实际复杂通信系统的搭建，首先放上来自己做的一个框图，然后对各个部分的设计和作用进行讨论。通过老师提供的这个网站作为跳板和出发点，进行MATLAB 建模和无线通信相关基础理论的学习，我受益匪浅，但最让我动容和敬佩的时像董郑老师您这样的科研人员，你始终对科研保持着一丝不苟的态度，并执着追求和热爱着自己的研究领域。这让我产生了对科研深深的热爱和追求，更让我在逐步探索中一步步的明确了自己的兴趣点和未来的潜在研究方向，到自己喜欢的领域继续研究和发展。非常感谢董郑老师对
+    我们十六周以来的教导，扪心自问，进入山大两年来，\textbf{董老师是我见过的最为敬业且课堂最有趣活泼的大学老师}，在这门课
+    上老师给我们传授的不仅仅有知识，还有方法与思想上的教导，这对我们以后的人生
+    来讲是莫大的财富。感谢老师的辛勤付出！
+   
+    对于这个复杂的系统，我后续主要对编解码的部分进行详细的讨论，还有调制解调的部分。在编码的时候我讨论了信道编码和信源编码，从通信系统的架构来说，两种编码方式都是很重要的，都有着不可忽视的作用。分析完这个之后，我重点对分组码、卷积码、进行讨论。卷积码的几种表示是我们学科的重点，因为在很多的课程中我们都涉及到了，比如信息论与编码、移动通信之前的课程中，这些都详细的介绍了卷积码的三种表示方法，而这些方法都是我们必须要掌握的，都是非常关键的知识点。在介绍解码的部分，我也结合自己的课内所学，总结了好几种方式进行呈现。
+   
+   接下来是信道建模，这个知识点之前并没有涉猎很多，因此为了更好的理解，我查阅了相关的资料，概览了信道建模的几十种方法，并尝试用matlab进行建模和仿真，尝试了很久，我复刻出了好几个，由于篇幅限制，并没有放置在正文部分。对于网站提供的几种方法，其实是各有优劣的，无所谓好坏，只是需要我们理解基本原理，在实际的生活中并不会得到运用。在搜索资料的时候，我首先明确了思路，就是要先明白信道容量和信道估计（有噪声和无噪声的情况下）分别去讨论和思考，比如：OSTBC,MMSE，Tx,Rx等等的知识点，我仿佛打开新世界的大门，将这些一个个了解清楚之后，我就又读了读相关的论文，拓展自己的知识面。
+   
+   当做完以上的工作时，你可能以为我的仿真实验就此结束了，其实不然，如果只是简单的知识搬运，我觉得那太无趣了，既然我们前面是设计一个通信系统，那后面为什么不进行一个实操，好好考验一下自己前面的学习成果呢？说干就干，于是乎，我花费了一个周，绞尽脑汁，查阅各种资料，期间经历了多次debug，常常写程序到深夜，因为开始我的思路并不是很完善，也就是在自己编写程序的过程中才一步步的去完善。这个过程因为阳性我还一直发着高烧，咳嗽头疼，但是我还是坚持了下来，现在回想起来这段经历，我还是觉得颇为珍贵，极其富有挑战性的一个工作，我终于完成了，我觉得我完成的不仅仅是一个实验作业、一个课程任务，而是真正的磨练了自己的意志，提高了自己的代码能力和逻辑思维能力，这个过程刺激而又惊险。
+   
+   虽然实验报告已经写完了，但是我依然相信这门课是极其生动给且有趣的，我也会在后面的学习中逐步去探索和发掘其魅力。最后\textbf{感谢董郑老师带我们进入了移动通信的大门}，能够宣导您的课并且听你讲解，我感到无比的荣幸，也十分的喜悦和激动，期待未来能够再次上您的课。
+   
+   	\begin{appendices}
+   	
+   	\chapter{主函数}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{MY_EX3_QPSK.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$GENERATE_-QPSK.m$}
+   	\lstset{language=Matlab}
+	\lstset{breaklines}%自动将长的代码行换行排版
+	\lstinputlisting{GENERATE_QPSK.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$add_-noise.m$:}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{add_noise.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$ADD_-ZERO.m$}   	
+    \lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{ADD_ZERO.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：bpcosfir.m}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{bpcosfir.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+    \chapter{子函数：centeredFFT.m}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{centeredFFT.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$Demodulation_-QPSK.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{Demodulation_QPSK.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$draw_=fft.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{draw_fft.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$draw_-filter.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{draw_filter.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$ERROR_-AND_-ASSIGNMENT.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{ERROR_AND_ASSIGNMENT.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$FIR_-FLAG.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{FIR_FLAG.m}%将待插入的xx.m文件放到正在编写的文件夹中\lstset{language=Matlab}
+   	
+   	\chapter{子函数：LOWPASS.m}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{LOWPASS.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$my_-bpcosfir.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{my_bpcosfir.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$my_-fitter.m$}
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{my_fitter.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$PICTURE_-EXCHANGE.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{PICTURE_EXCHANGE.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$Picture_-Show.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{Picture_Show.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：ricosfir.m}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{ricosfir.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$SNR_-singlech.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{SNR_singlech.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   	\chapter{子函数：$sync_-two_-signals.m$}   	
+   	\lstset{language=Matlab}
+   	\lstset{breaklines}%自动将长的代码行换行排版
+   	\lstinputlisting{sync_two_signals.m}%将待插入的xx.m文件放到正在编写的文件夹中
+   	
+   \end{appendices}
+
+\end{document}
